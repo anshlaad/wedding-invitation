@@ -28,7 +28,8 @@ const InviteSchema = new mongoose.Schema({
         time: String,
         venue: String,
         dress: String,
-        colors: [String]
+        colors: [String],
+        image: { type: String, default: '' }
       }
     ],
     default: [

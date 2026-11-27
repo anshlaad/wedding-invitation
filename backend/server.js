@@ -180,6 +180,21 @@ app.delete('/api/admin/photos/:publicId', verifyAdmin, async (req, res) => {
   }
 });
 
+// 9. Admin Upload Custom Function Card Photo (Cloudinary)
+app.post('/api/admin/event-photo/:index', verifyAdmin, upload.single('photo'), async (req, res) => {
+  try {
+    const idx = parseInt(req.params.index, 10);
+    const doc = await getInviteDoc();
+    if (!doc.events[idx]) return res.status(404).json({ error: 'Function not found' });
+    const result = await uploadToCloudinary(req.file.buffer, 'wedding-function-cards');
+    doc.events[idx].image = result.secure_url;
+    await doc.save();
+    res.json({ success: true, events: doc.events });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // Connect DB & Start Server
 mongoose
   .connect(process.env.MONGO_URI)

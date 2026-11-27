@@ -21,7 +21,6 @@
     button,input,textarea,select{font:inherit}
     button{cursor:pointer}
 
-    /* Subtle printed paper grain */
     .page{
       max-width:440px; margin:auto; overflow:hidden; min-height:100vh;
       background-color:var(--paper);
@@ -31,11 +30,20 @@
       position:relative;
     }
 
+    /* Smooth Page Switch Scroll Animation */
     .screen{
       min-height:100svh; padding:42px 24px;
       display:flex; flex-direction:column; justify-content:center; align-items:center;
       position:relative; text-align:center; overflow:hidden;
       border-bottom:1px solid rgba(178,141,79,0.2);
+    }
+    .screen-inner{
+      width:100%; display:flex; flex-direction:column; align-items:center;
+      opacity:0; transform:translateY(36px) scale(0.97);
+      transition:opacity .85s cubic-bezier(.22,1,.36,1), transform .85s cubic-bezier(.22,1,.36,1);
+    }
+    .screen.in-view .screen-inner{
+      opacity:1; transform:translateY(0) scale(1);
     }
 
     /* Corner Florals */
@@ -60,17 +68,12 @@
     .italic{font-style:italic; color:var(--muted)}
     .small{font-size:15px; color:var(--muted)}
 
-    /* Ganesh Card */
-    .ganesh-om{
-      font-size:56px; color:var(--gold); margin-bottom:8px;
-      text-shadow:0 2px 12px rgba(178,141,79,0.25);
-    }
+    .ganesh-om{font-size:56px; color:var(--gold); margin-bottom:8px; text-shadow:0 2px 12px rgba(178,141,79,0.25)}
     .shloka{max-width:320px; margin:18px auto; font-size:20px; line-height:1.8; color:var(--ink)}
     .shloka span{opacity:0; display:inline-block; transition:opacity .7s ease}
     .shloka span.show{opacity:1}
     .ornament{color:var(--gold); letter-spacing:10px; margin:16px 0; font-size:14px}
 
-    /* Pill Buttons (matches PDF) */
     .btn{
       border:1px solid var(--olive); background:var(--olive); color:#fffaf0;
       border-radius:999px; padding:11px 24px;
@@ -83,38 +86,28 @@
     .btn.soft{background:#f3ebd7; color:var(--olive); border:1px solid var(--line)}
     .btn:disabled{opacity:.5; cursor:not-allowed}
 
-    /* 3D Paper Scroll (matches PDF) */
-    .scroll-stage{
-      width:100%; max-width:330px; margin:16px auto;
-      position:relative; cursor:pointer; padding-top:10px;
-    }
+    /* 3D Paper Scroll */
+    .scroll-stage{width:100%; max-width:330px; margin:16px auto; position:relative; cursor:pointer; padding-top:10px}
     .scroll-rod{
       width:106%; margin-left:-3%; height:18px; border-radius:999px;
       background:linear-gradient(180deg,#6e4e20 0%,#d7b56d 35%,#f2d896 52%,#9e7634 85%,#5c4018 100%);
-      box-shadow:0 6px 14px rgba(58,41,14,0.35);
-      position:relative; z-index:3;
+      box-shadow:0 6px 14px rgba(58,41,14,0.35); position:relative; z-index:3;
     }
     .scroll-rod:before,.scroll-rod:after{
       content:''; position:absolute; top:-3px; width:14px; height:24px; border-radius:4px;
       background:linear-gradient(180deg,#5c4018,#d4b168,#5c4018);
     }
     .scroll-rod:before{left:-4px} .scroll-rod:after{right:-4px}
-
     .scroll-paper{
       width:90%; margin:-6px auto 0;
       background:linear-gradient(90deg,#f3ead4 0%,#fffdf8 10%,#fffdf8 90%,#f3ead4 100%);
       border-left:1px solid #e3d6b8; border-right:1px solid #e3d6b8;
       box-shadow:0 16px 36px rgba(74,58,28,0.14);
-      padding:28px 20px 30px;
-      max-height:175px; overflow:hidden;
-      transition:max-height 1.05s cubic-bezier(.22,1,.36,1);
-      position:relative; z-index:2;
+      padding:28px 20px 30px; max-height:175px; overflow:hidden;
+      transition:max-height 1.05s cubic-bezier(.22,1,.36,1); position:relative; z-index:2;
     }
     .scroll-paper.open{max-height:520px}
-    .monogram{
-      font-family:'Cinzel Decorative',serif; font-size:44px; color:var(--olive);
-      line-height:1; margin:4px 0 8px; letter-spacing:-2px;
-    }
+    .monogram{font-family:'Cinzel Decorative',serif; font-size:44px; color:var(--olive); line-height:1; margin:4px 0 8px; letter-spacing:-2px}
     .monogram-line{width:54px; height:1px; background:var(--gold); margin:10px auto 14px}
     .invite-copy{opacity:0; transform:translateY(14px); transition:all .8s .25s ease}
     .scroll-paper.open .invite-copy{opacity:1; transform:none}
@@ -125,46 +118,73 @@
       color:var(--olive); margin:14px 0 6px; cursor:pointer;
     }
 
-    /* Celebrations Swipe Row */
+    /* Animated Celebrations Swipe Carousel */
     .cards{
-      display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory;
-      width:100%; padding:8px 14px 20px; scrollbar-width:none;
+      display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory;
+      width:100%; padding:14px 36px 24px; scrollbar-width:none;
     }
     .cards::-webkit-scrollbar{display:none}
-    .event-col{flex:0 0 82%; scroll-snap-align:center; display:flex; flex-direction:column; align-items:center}
+    .event-col{
+      flex:0 0 82%; scroll-snap-align:center;
+      display:flex; flex-direction:column; align-items:center;
+      transform:scale(0.91); opacity:.7;
+      transition:transform .45s cubic-bezier(.22,1,.36,1), opacity .45s ease;
+    }
+    .event-col.active-card{
+      transform:scale(1); opacity:1;
+    }
     .event-card{
       width:100%; background:var(--white); border:1px solid var(--line);
-      border-radius:12px; padding:32px 22px; min-height:330px;
+      border-radius:14px; padding:32px 22px; min-height:355px;
       display:flex; flex-direction:column; justify-content:center; align-items:center;
-      box-shadow:0 12px 30px rgba(84,68,36,0.08);
+      box-shadow:0 14px 34px rgba(84,68,36,0.1);
       position:relative; overflow:hidden; cursor:pointer;
     }
-    .event-card:before{
+    .event-card.has-img{padding:0; background:#f2e8d2}
+    .event-card.has-img img{width:100%; height:355px; object-fit:cover; display:block}
+    .event-card:not(.has-img):before{
       content:''; position:absolute; inset:8px; border:1px solid rgba(178,141,79,0.25);
-      border-radius:8px; pointer-events:none;
+      border-radius:9px; pointer-events:none;
     }
     .event-day{font-family:'Cinzel Decorative',serif; font-size:32px; color:var(--gold); line-height:1}
     .event-subdate{font:10px 'DM Sans',sans-serif; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin:4px 0 14px}
     .event-poetic{font-style:italic; font-size:17px; color:var(--muted); max-width:230px; margin:0 0 14px}
     .event-title{font-family:'Cinzel Decorative',serif; font-size:26px; color:var(--olive); margin:6px 0 12px}
-    .theme-pill{
-      display:inline-flex; align-items:center; gap:9px;
-      background:var(--white); border:1px solid var(--line); border-radius:999px;
-      padding:7px 16px; font:11px 'DM Sans',sans-serif; color:var(--olive);
-      margin-top:12px; box-shadow:0 4px 12px rgba(0,0,0,0.04);
-    }
-    .dots{display:inline-flex; gap:5px}
-    .dot{width:13px; height:13px; border-radius:50%; border:1px solid rgba(0,0,0,0.12); display:inline-block}
 
-    /* Galleries */
+    /* Bigger Clickable Colour Shades Pill */
+    .theme-pill{
+      display:inline-flex; align-items:center; gap:10px;
+      background:var(--white); border:1px solid var(--gold); border-radius:999px;
+      padding:9px 18px; font:12px 'DM Sans',sans-serif; font-weight:500; color:var(--olive);
+      margin-top:14px; box-shadow:0 6px 16px rgba(178,141,79,0.14);
+      cursor:pointer; transition:transform .2s ease;
+    }
+    .theme-pill:active{transform:scale(0.95)}
+    .dots{display:inline-flex; gap:7px}
+    .dot{
+      width:22px; height:22px; border-radius:50%;
+      border:2px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,0.2);
+      display:inline-block;
+    }
+
+    /* Colour Shade Popup Swatches */
+    .big-swatches{display:flex; justify-content:center; gap:18px; margin:20px 0 14px; flex-wrap:wrap}
+    .swatch-box{display:flex; flex-direction:column; align-items:center; gap:8px}
+    .big-dot{
+      width:62px; height:62px; border-radius:50%;
+      border:3px solid #fff; box-shadow:0 6px 16px rgba(0,0,0,0.18);
+    }
+    .swatch-hex{font:11px 'DM Sans',sans-serif; letter-spacing:1px; color:var(--muted); text-transform:uppercase}
+
+    /* Galleries + Download Button */
     .gallery{
       display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory;
       width:100%; padding:8px 4px; scrollbar-width:none;
     }
     .gallery::-webkit-scrollbar{display:none}
     .photo{
-      flex:0 0 74%; height:290px; scroll-snap-align:center;
-      background:var(--paper2); border:1px solid var(--line); border-radius:10px;
+      flex:0 0 76%; height:300px; scroll-snap-align:center;
+      background:var(--paper2); border:1px solid var(--line); border-radius:12px;
       display:flex; align-items:center; justify-content:center;
       color:var(--muted); font:12px 'DM Sans',sans-serif;
       position:relative; overflow:hidden;
@@ -174,12 +194,18 @@
       position:absolute; top:10px; right:10px; background:#3b7a45; color:#fff;
       width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:13px;
     }
+    .photo .dl-btn{
+      position:absolute; bottom:10px; right:10px;
+      background:rgba(47,54,36,0.86); color:#fff; border:1px solid rgba(255,255,255,0.3);
+      border-radius:999px; padding:6px 12px; font:11px 'DM Sans',sans-serif;
+      display:inline-flex; align-items:center; gap:5px; backdrop-filter:blur(4px);
+    }
     .photo .del-btn{
       position:absolute; top:10px; right:10px; background:#b03535; color:#fff;
       border:0; border-radius:50%; width:26px; height:26px; font-size:15px;
     }
 
-    /* Forms & Panels */
+    /* Panels & Forms */
     .panel{
       width:100%; background:var(--white); border:1px solid var(--line);
       border-radius:12px; padding:22px 18px; text-align:left;
@@ -215,13 +241,16 @@
       box-shadow:0 10px 26px rgba(84,68,36,0.06);
     }
 
-    .footer{padding:48px 20px; text-align:center}
+    .footer{padding:48px 20px 64px; text-align:center}
+    .copyright{
+      margin-top:26px; padding-top:16px; border-top:1px solid rgba(178,141,79,0.25);
+      font:11px 'DM Sans',sans-serif; letter-spacing:1.5px; text-transform:uppercase;
+      color:var(--muted);
+    }
+    .copyright b{color:var(--olive); font-weight:600}
 
     /* Real SVG Petals */
-    .petal{
-      position:fixed; top:-35px; z-index:60; pointer-events:none;
-      animation:petalFall linear forwards;
-    }
+    .petal{position:fixed; top:-35px; z-index:60; pointer-events:none; animation:petalFall linear forwards}
     @keyframes petalFall{
       0%{transform:translate3d(0,0,0) rotate(0deg); opacity:.95}
       100%{transform:translate3d(var(--drift),110vh,0) rotate(var(--rot)); opacity:.15}
@@ -237,11 +266,14 @@
     .modal{
       position:fixed; inset:0; background:rgba(24,26,18,0.82);
       z-index:40; display:none; align-items:center; justify-content:center; padding:14px;
+      backdrop-filter:blur(3px);
     }
-    .modal.show{display:flex}
+    .modal.show{display:flex; animation:fadeIn .25s ease}
+    @keyframes fadeIn{from{opacity:0} to{opacity:1}}
     .modal-card{
       background:var(--paper); width:min(100%,440px); max-height:90svh;
-      overflow:auto; padding:24px 20px; text-align:left; position:relative; border-radius:12px;
+      overflow:auto; padding:24px 20px; text-align:left; position:relative; border-radius:14px;
+      box-shadow:0 20px 50px rgba(0,0,0,0.3);
     }
     .close{float:right; border:0; background:none; font-size:26px; color:var(--olive)}
     .admin-tabs{display:flex; gap:6px; overflow:auto; margin:14px 0}
@@ -263,127 +295,145 @@
 <main class="page">
 
   <!-- 1. Shri Ganesh -->
-  <section class="screen" id="ganesh">
+  <section class="screen in-view" id="ganesh">
     <svg class="floral-tl" viewBox="0 0 120 120" fill="none"><path d="M5 10 C30 5, 55 20, 62 45 C40 42, 18 30, 5 10Z" fill="#b28d4f" opacity=".28"/><circle cx="26" cy="24" r="14" fill="#c96b7c" opacity=".38"/><circle cx="48" cy="14" r="9" fill="#d99c26" opacity=".32"/></svg>
     <svg class="floral-br" viewBox="0 0 120 120" fill="none"><path d="M5 10 C30 5, 55 20, 62 45 C40 42, 18 30, 5 10Z" fill="#b28d4f" opacity=".28"/><circle cx="26" cy="24" r="14" fill="#c96b7c" opacity=".38"/><circle cx="48" cy="14" r="9" fill="#d99c26" opacity=".32"/></svg>
-    <div class="ganesh-om">ॐ</div>
-    <div class="eyebrow">॥ श्री गणेशाय नमः ॥</div>
-    <div class="shloka" id="shloka"></div>
-    <div class="ornament">✦ ❀ ✦</div>
-    <p class="italic small">With the blessings of the Almighty</p>
-    <button class="btn outline" onclick="document.getElementById('scrollSection').scrollIntoView({behavior:'smooth'})">Begin Invitation ↓</button>
+    <div class="screen-inner">
+      <div class="ganesh-om">ॐ</div>
+      <div class="eyebrow">॥ श्री गणेशाय नमः ॥</div>
+      <div class="shloka" id="shloka"></div>
+      <div class="ornament">✦ ❀ ✦</div>
+      <p class="italic small">With the blessings of the Almighty</p>
+      <button class="btn outline" onclick="document.getElementById('scrollSection').scrollIntoView({behavior:'smooth'})">Begin Invitation ↓</button>
+    </div>
   </section>
 
   <!-- 2. Interactive Paper Scroll -->
   <section class="screen" id="scrollSection">
     <svg class="floral-tl" viewBox="0 0 120 120" fill="none"><circle cx="22" cy="22" r="18" fill="#b84c65" opacity=".35"/><circle cx="45" cy="14" r="10" fill="#596344" opacity=".25"/></svg>
     <svg class="floral-br" viewBox="0 0 120 120" fill="none"><circle cx="24" cy="26" r="20" fill="#c96b7c" opacity=".38"/><circle cx="50" cy="16" r="11" fill="#b28d4f" opacity=".28"/></svg>
-    <div class="eyebrow">Tap the scroll to open</div>
-    <div class="scroll-stage" onclick="unroll()">
-      <div class="scroll-rod"></div>
-      <div class="scroll-paper" id="scroll">
-        <div class="monogram" id="monogram">VR</div>
-        <div class="monogram-line"></div>
-        <div class="invite-copy">
-          <div class="eyebrow" style="margin-top:6px">Wedding Invitation</div>
-          <h1 id="coupleNames">Vipul<br><span style="font-size:18px;font-family:'Cormorant Garamond',serif;font-style:italic">and</span><br>Ragini</h1>
-          <button class="date-pill" id="weddingDateBtn" onclick="event.stopPropagation();addCalendar()">📅 29th Jan 2027</button>
-          <div class="italic" style="font-size:14px;color:var(--muted)">Tap the date to add it to your calendar</div>
-          <p id="heroVenue" style="margin-top:12px;font-size:18px;color:var(--olive)"></p>
+    <div class="screen-inner">
+      <div class="eyebrow">Tap the scroll to open</div>
+      <div class="scroll-stage" onclick="unroll()">
+        <div class="scroll-rod"></div>
+        <div class="scroll-paper" id="scroll">
+          <div class="monogram" id="monogram">VR</div>
+          <div class="monogram-line"></div>
+          <div class="invite-copy">
+            <div class="eyebrow" style="margin-top:6px">Wedding Invitation</div>
+            <h1 id="coupleNames">Vipul<br><span style="font-size:18px;font-family:'Cormorant Garamond',serif;font-style:italic">and</span><br>Ragini</h1>
+            <button class="date-pill" id="weddingDateBtn" onclick="event.stopPropagation();addCalendar()">📅 29th Jan 2027</button>
+            <div class="italic" style="font-size:14px;color:var(--muted)">Tap the date to add it to your calendar</div>
+            <p id="heroVenue" style="margin-top:12px;font-size:18px;color:var(--olive)"></p>
+          </div>
         </div>
       </div>
+      <button class="btn soft" id="unrollBtn" onclick="unroll()">Tap to unroll</button>
     </div>
-    <button class="btn soft" id="unrollBtn" onclick="unroll()">Tap to unroll</button>
   </section>
 
   <!-- 3. Blessings & Families -->
   <section class="screen">
-    <div class="eyebrow">With the blessings of</div>
-    <div class="ornament">❧ ❀ ❧</div>
-    <h2 id="blessingNames">Our beloved grandparents</h2>
-    <p id="familyText" style="font-size:20px;line-height:1.7;margin:14px 0"></p>
-    <h2 id="familyCouple">Vipul & Ragini</h2>
-    <div class="ornament">✦</div>
+    <div class="screen-inner">
+      <div class="eyebrow">With the blessings of</div>
+      <div class="ornament">❧ ❀ ❧</div>
+      <h2 id="blessingNames">Our beloved grandparents</h2>
+      <p id="familyText" style="font-size:20px;line-height:1.7;margin:14px 0"></p>
+      <h2 id="familyCouple">Vipul & Ragini</h2>
+      <div class="ornament">✦</div>
+    </div>
   </section>
 
   <!-- 4. The Celebrations -->
-  <section class="screen" id="celebrations" style="padding:36px 10px">
-    <div class="eyebrow">Save the dates</div>
-    <h2>The Celebrations</h2>
-    <p class="italic small" style="margin-bottom:14px">Swipe to explore · Tap any card for details</p>
-    <div class="cards" id="eventCards"></div>
+  <section class="screen" id="celebrations" style="padding:36px 0">
+    <div class="screen-inner">
+      <div class="eyebrow">Save the dates</div>
+      <h2>The Celebrations</h2>
+      <p class="italic small" style="margin-bottom:8px">Swipe cards · Tap colour shades for dress code</p>
+      <div class="cards" id="eventCards"></div>
+    </div>
   </section>
 
   <!-- 5. Pre-Wedding Shoot -->
   <section class="screen">
-    <div class="eyebrow">Our Story</div>
-    <h2>Pre-Wedding Shoot</h2>
-    <p class="italic small" style="margin-bottom:14px">A few moments from our journey</p>
-    <div class="gallery" id="gallery"></div>
+    <div class="screen-inner">
+      <div class="eyebrow">Our Story</div>
+      <h2>Pre-Wedding Shoot</h2>
+      <p class="italic small" style="margin-bottom:14px">Swipe & tap download to save any photo</p>
+      <div class="gallery" id="gallery"></div>
+    </div>
   </section>
 
   <!-- 6. Send Your Wishes -->
   <section class="screen" id="wishes">
-    <div class="eyebrow" id="wishFor">For the couple</div>
-    <h2>Send Your Wishes</h2>
-    <p class="italic small" style="margin-bottom:16px">Your blessings go straight to our wall & WhatsApp</p>
-    <div class="panel">
-      <input class="field" id="wishName" placeholder="Your name">
-      <textarea class="field" id="wishMessage" placeholder="Write your wishes for the couple..."></textarea>
-      <div style="text-align:center">
-        <button class="btn soft" id="wishBtn" onclick="sendWish()">✈ Send wishes</button>
+    <div class="screen-inner">
+      <div class="eyebrow" id="wishFor">For the couple</div>
+      <h2>Send Your Wishes</h2>
+      <p class="italic small" style="margin-bottom:16px">Your blessings go straight to our wall & WhatsApp</p>
+      <div class="panel">
+        <input class="field" id="wishName" placeholder="Your name">
+        <textarea class="field" id="wishMessage" placeholder="Write your wishes for the couple..."></textarea>
+        <div style="text-align:center">
+          <button class="btn soft" id="wishBtn" onclick="sendWish()">✈ Send wishes</button>
+        </div>
+        <div id="wishList" style="margin-top:14px"></div>
       </div>
-      <div id="wishList" style="margin-top:14px"></div>
     </div>
   </section>
 
   <!-- 7. Share Your Photos -->
   <section class="screen" id="guestPhotos">
-    <div class="eyebrow" id="photoFor">For the couple</div>
-    <h2>Share Your Photos</h2>
-    <p class="italic small" style="margin-bottom:16px">Clicked a lovely moment? Add it to their wedding album</p>
-    <div class="panel">
-      <div class="upload-box" onclick="document.getElementById('photoInput').click()">
-        <div style="font-size:28px;color:var(--gold)">📷</div>
-        <p style="margin:6px 0 2px;font-size:19px">Tap to add photos of the couple</p>
-        <span class="italic small">or pick from your phone gallery</span>
+    <div class="screen-inner">
+      <div class="eyebrow" id="photoFor">For the couple</div>
+      <h2>Share Your Photos</h2>
+      <p class="italic small" style="margin-bottom:16px">Upload & download favourite wedding memories</p>
+      <div class="panel">
+        <div class="upload-box" onclick="document.getElementById('photoInput').click()">
+          <div style="font-size:28px;color:var(--gold)">📷</div>
+          <p style="margin:6px 0 2px;font-size:19px">Tap to add photos of the couple</p>
+          <span class="italic small">or pick from your phone gallery</span>
+        </div>
+        <input type="file" id="photoInput" accept="image/*" multiple class="hidden" onchange="uploadGuestPhotos(event)">
+        <div class="progress-bar" id="uploadBar"><div class="progress-fill" id="uploadFill"></div></div>
+        <div id="guestGallery" class="gallery" style="margin-top:12px"></div>
       </div>
-      <input type="file" id="photoInput" accept="image/*" multiple class="hidden" onchange="uploadGuestPhotos(event)">
-      <div class="progress-bar" id="uploadBar"><div class="progress-fill" id="uploadFill"></div></div>
-      <div id="guestGallery" class="gallery" style="margin-top:12px"></div>
     </div>
   </section>
 
   <!-- 8. Venue -->
   <section class="screen">
-    <div class="eyebrow">Join us at</div>
-    <h2>Wedding Venue</h2>
-    <div class="mapbox" style="margin-top:14px">
-      <div class="ornament" style="margin:0 0 10px">⌖</div>
-      <h3 id="venueName"></h3>
-      <p id="venueCity" style="margin:4px 0"></p>
-      <p id="venueAddress" class="italic small"></p>
-      <a class="btn" id="mapsBtn" target="_blank" rel="noopener" style="margin-top:14px">Open in Google Maps</a>
+    <div class="screen-inner">
+      <div class="eyebrow">Join us at</div>
+      <h2>Wedding Venue</h2>
+      <div class="mapbox" style="margin-top:14px">
+        <div class="ornament" style="margin:0 0 10px">⌖</div>
+        <h3 id="venueName"></h3>
+        <p id="venueCity" style="margin:4px 0"></p>
+        <p id="venueAddress" class="italic small"></p>
+        <a class="btn" id="mapsBtn" target="_blank" rel="noopener" style="margin-top:14px">Open in Google Maps</a>
+      </div>
     </div>
   </section>
 
   <!-- 9. RSVP -->
   <section class="screen">
-    <div class="eyebrow">Kindly respond</div>
-    <h2>RSVP</h2>
-    <p class="italic small" style="margin-bottom:16px">We would love to celebrate with you</p>
-    <div class="panel">
-      <label class="label">Your name</label>
-      <input class="field" id="rsvpName" placeholder="Full name">
-      <label class="label">Phone number</label>
-      <input class="field" id="rsvpPhone" placeholder="Mobile number">
-      <label class="label">Attendance</label>
-      <select class="field" id="rsvpAttend">
-        <option>Joyfully accepts</option>
-        <option>Regretfully declines</option>
-      </select>
-      <div style="text-align:center">
-        <button class="btn" id="rsvpBtn" onclick="sendRsvp()">Confirm RSVP</button>
+    <div class="screen-inner">
+      <div class="eyebrow">Kindly respond</div>
+      <h2>RSVP</h2>
+      <p class="italic small" style="margin-bottom:16px">We would love to celebrate with you</p>
+      <div class="panel">
+        <label class="label">Your name</label>
+        <input class="field" id="rsvpName" placeholder="Full name">
+        <label class="label">Phone number</label>
+        <input class="field" id="rsvpPhone" placeholder="Mobile number">
+        <label class="label">Attendance</label>
+        <select class="field" id="rsvpAttend">
+          <option>Joyfully accepts</option>
+          <option>Regretfully declines</option>
+        </select>
+        <div style="text-align:center">
+          <button class="btn" id="rsvpBtn" onclick="sendRsvp()">Confirm RSVP</button>
+        </div>
       </div>
     </div>
   </section>
@@ -393,6 +443,7 @@
     <h2 id="footerNames">Vipul & Ragini</h2>
     <p class="italic">We can't wait to celebrate with you!</p>
     <div class="eyebrow" id="footerDate"></div>
+    <div class="copyright">© 2027 · Design by <b>Brilliant Events</b></div>
   </footer>
 </main>
 
@@ -404,6 +455,14 @@
   <div class="modal-card" style="text-align:center">
     <button class="close" onclick="closeEvent()">×</button>
     <div id="eventDetail"></div>
+  </div>
+</div>
+
+<!-- Colour Shades Pop-up Modal -->
+<div class="modal" id="colorModal" onclick="if(event.target===this)closeColorModal()">
+  <div class="modal-card" style="text-align:center">
+    <button class="close" onclick="closeColorModal()">×</button>
+    <div id="colorDetail"></div>
   </div>
 </div>
 
@@ -470,6 +529,15 @@
   let data = null;
   let adminToken = localStorage.getItem('wedding_admin_token') || '';
 
+  // Page-to-Page Scroll Reveal Animation
+  const screenObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('in-view');
+    });
+  }, { threshold: 0.18 });
+  document.querySelectorAll('.screen').forEach(s => screenObserver.observe(s));
+
+  // Shloka Word-by-Word
   const shlokaWords = 'वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ। निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥'.split(' ');
   const shlokaEl = document.getElementById('shloka');
   shlokaEl.innerHTML = shlokaWords.map(w => `<span>${w}&nbsp;</span>`).join('');
@@ -477,6 +545,22 @@
 
   function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
   function showToast(t){ const x=document.getElementById('toast'); x.textContent=t; x.classList.add('show'); setTimeout(()=>x.classList.remove('show'),2800); }
+
+  // Direct Photo Download Helper (Cloudinary + Fallback)
+  async function downloadPhoto(url, name = 'wedding-photo.jpg') {
+    showToast('Downloading photo...');
+    try {
+      const dlUrl = url.includes('/upload/') ? url.replace('/upload/', '/upload/fl_attachment/') : url;
+      const a = document.createElement('a');
+      a.href = dlUrl;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } catch {
+      window.open(url, '_blank');
+    }
+  }
 
   async function loadInvite() {
     try {
@@ -491,6 +575,19 @@
     if (t.paper) document.documentElement.style.setProperty('--paper', t.paper);
     if (t.olive) document.documentElement.style.setProperty('--olive', t.olive);
     if (t.gold) document.documentElement.style.setProperty('--gold', t.gold);
+  }
+
+  function setupCardSwipeAnimation() {
+    const container = document.getElementById('eventCards');
+    const cols = container.querySelectorAll('.event-col');
+    if (!cols.length) return;
+    const cardObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('active-card');
+        else entry.target.classList.remove('active-card');
+      });
+    }, { root: container, threshold: 0.6 });
+    cols.forEach(c => cardObs.observe(c));
   }
 
   function render() {
@@ -515,7 +612,6 @@
     document.getElementById('venueAddress').textContent = data.address;
     document.getElementById('blessingNames').textContent = data.bless;
     document.getElementById('familyText').innerHTML = esc(data.family).replaceAll('\n', '<br>');
-
     document.getElementById('mapsBtn').href = data.maps || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${data.venue} ${data.address} ${data.city}`));
 
     const poetic = [
@@ -525,28 +621,43 @@
       'As two souls begin their forever together'
     ];
     document.getElementById('eventCards').innerHTML = (data.events || []).map((e, i) => `
-      <div class="event-col">
-        <article class="event-card" onclick="openEvent(${i})">
-          <div class="event-day">${esc((e.date||'').split(' ')[0] || '0'+(i+1))}</div>
-          <div class="event-subdate">${esc(e.date)}</div>
-          <p class="event-poetic">${poetic[i % poetic.length]}</p>
-          <div class="event-title">${esc(e.name)}</div>
-          <p style="font-size:16px;margin:2px 0">${esc(e.time)}</p>
-          <p class="small" style="margin:2px 0">${esc(e.venue)}</p>
+      <div class="event-col ${i === 0 ? 'active-card' : ''}">
+        <article class="event-card ${e.image ? 'has-img' : ''}" onclick="openEvent(${i})">
+          ${e.image
+            ? `<img src="${e.image}" alt="${esc(e.name)}">`
+            : `<div class="event-day">${esc((e.date||'').split(' ')[0] || '0'+(i+1))}</div>
+               <div class="event-subdate">${esc(e.date)}</div>
+               <p class="event-poetic">${poetic[i % poetic.length]}</p>
+               <div class="event-title">${esc(e.name)}</div>
+               <p style="font-size:16px;margin:2px 0">${esc(e.time)}</p>
+               <p class="small" style="margin:2px 0">${esc(e.venue)}</p>`
+          }
         </article>
-        <div class="theme-pill">
+        <div class="theme-pill" onclick="openColorModal(${i})">
           <span>${esc(e.dress)}</span>
           <span class="dots">${(e.colors || []).map(c => `<i class="dot" style="background:${c}"></i>`).join('')}</span>
         </div>
       </div>
     `).join('');
+    setupCardSwipeAnimation();
 
+    // Pre-Wedding Photos (Downloadable)
     document.getElementById('gallery').innerHTML = data.photos?.length
-      ? data.photos.map(p => `<div class="photo"><img src="${p.url}" alt="Couple"></div>`).join('')
+      ? data.photos.map((p, idx) => `
+          <div class="photo">
+            <img src="${p.url}" alt="Couple">
+            <button class="dl-btn" onclick="downloadPhoto('${p.url}','prewedding-${idx+1}.jpg')">⬇ Save</button>
+          </div>`).join('')
       : '<div class="photo">Upload photos in Admin Panel</div>';
 
+    // Guest Shared Photos (Downloadable)
     document.getElementById('guestGallery').innerHTML = (data.guestPhotos || [])
-      .map(p => `<div class="photo"><img src="${p.url}" alt="Guest"><div class="tick">✓</div></div>`).join('');
+      .map((p, idx) => `
+        <div class="photo">
+          <img src="${p.url}" alt="Guest">
+          <div class="tick">✓</div>
+          <button class="dl-btn" onclick="downloadPhoto('${p.url}','wedding-memory-${idx+1}.jpg')">⬇ Save</button>
+        </div>`).join('');
 
     document.getElementById('wishList').innerHTML = (data.wishes || []).slice(0, 8)
       .map(w => `<div class="wish-item"><p>"${esc(w.message)}"</p><span>${esc(w.name)}</span></div>`).join('');
@@ -558,7 +669,6 @@
     petals(7);
   }
 
-  // Real SVG Rose & Lotus Petals
   function petals(seconds = 7) {
     const colors = ['#c84b68', '#e2889c', '#a8334f', '#eab5c0', '#d4a657'];
     for (let i = 0; i < 38; i++) {
@@ -577,20 +687,42 @@
     }
   }
 
+  // Event Fullscreen Modal
   function openEvent(i) {
     const e = data.events[i];
     document.getElementById('eventDetail').innerHTML = `
+      ${e.image ? `<img src="${e.image}" style="width:100%;border-radius:10px;margin-bottom:14px">` : ''}
       <div class="eyebrow">The Celebrations</div>
       <h2>${esc(e.name)}</h2>
       <p><b>${esc(e.date)}</b> · ${esc(e.time)}</p>
       <p>${esc(e.venue)}</p>
-      <div class="theme-pill" style="margin:14px auto">
+      <div class="theme-pill" style="margin:14px auto" onclick="closeEvent();openColorModal(${i})">
         <span>Dress Code: ${esc(e.dress)}</span>
         <span class="dots">${(e.colors || []).map(c => `<i class="dot" style="background:${c}"></i>`).join('')}</span>
       </div>`;
     document.getElementById('eventModal').classList.add('show');
   }
   function closeEvent(){ document.getElementById('eventModal').classList.remove('show'); }
+
+  // Dedicated Colour Shades Pop-up Modal
+  function openColorModal(i) {
+    const e = data.events[i];
+    document.getElementById('colorDetail').innerHTML = `
+      <div class="eyebrow">Dress Code Palette</div>
+      <h2>${esc(e.name)}</h2>
+      <p class="italic" style="margin-bottom:6px">${esc(e.dress)}</p>
+      <div class="big-swatches">
+        ${(e.colors || []).map(c => `
+          <div class="swatch-box">
+            <div class="big-dot" style="background:${c}"></div>
+            <span class="swatch-hex">${esc(c)}</span>
+          </div>
+        `).join('')}
+      </div>
+      <p class="small">We'd love to see you dressed in these shades!</p>`;
+    document.getElementById('colorModal').classList.add('show');
+  }
+  function closeColorModal(){ document.getElementById('colorModal').classList.remove('show'); }
 
   function addCalendar() {
     if (!data) return;
@@ -603,18 +735,15 @@
     const name = document.getElementById('wishName').value.trim();
     const message = document.getElementById('wishMessage').value.trim();
     if (!name || !message) return showToast('Please enter your name and wishes');
-    const btn = document.getElementById('wishBtn');
-    btn.disabled = true; btn.textContent = 'Sending...';
+    const btn = document.getElementById('wishBtn'); btn.disabled = true; btn.textContent = 'Sending...';
     try {
       const res = await fetch(`${API_BASE}/api/wishes`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, message })
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, message })
       });
       const out = await res.json();
       if (out.success) {
         data.wishes = out.wishes; render();
-        document.getElementById('wishName').value = '';
-        document.getElementById('wishMessage').value = '';
+        document.getElementById('wishName').value = ''; document.getElementById('wishMessage').value = '';
         showToast('💌 Wishes sent!');
       }
     } catch { showToast('Error sending wishes'); }
@@ -626,17 +755,14 @@
     const phone = document.getElementById('rsvpPhone').value.trim();
     const attend = document.getElementById('rsvpAttend').value;
     if (!name || !phone) return showToast('Please enter name and phone');
-    const btn = document.getElementById('rsvpBtn');
-    btn.disabled = true; btn.textContent = 'Submitting...';
+    const btn = document.getElementById('rsvpBtn'); btn.disabled = true; btn.textContent = 'Submitting...';
     try {
       const res = await fetch(`${API_BASE}/api/rsvp`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, phone, attend })
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, phone, attend })
       });
       const out = await res.json();
       if (out.success) {
-        document.getElementById('rsvpName').value = '';
-        document.getElementById('rsvpPhone').value = '';
+        document.getElementById('rsvpName').value = ''; document.getElementById('rsvpPhone').value = '';
         showToast('🎉 RSVP Confirmed!');
       }
     } catch { showToast('Error sending RSVP'); }
@@ -644,12 +770,10 @@
   }
 
   async function uploadGuestPhotos(ev) {
-    const files = ev.target.files;
-    if (!files.length) return;
+    const files = ev.target.files; if (!files.length) return;
     const bar = document.getElementById('uploadBar'), fill = document.getElementById('uploadFill');
     bar.style.display = 'block'; fill.style.width = '45%';
-    const fd = new FormData();
-    [...files].forEach(f => fd.append('photos', f));
+    const fd = new FormData(); [...files].forEach(f => fd.append('photos', f));
     try {
       const res = await fetch(`${API_BASE}/api/guest-photos`, { method: 'POST', body: fd });
       const out = await res.json();
@@ -659,6 +783,7 @@
     setTimeout(() => { bar.style.display = 'none'; fill.style.width = '0%'; }, 900);
   }
 
+  // ---------------- ADMIN PANEL ----------------
   function openAdmin() {
     document.getElementById('adminModal').classList.add('show');
     if (adminToken) {
@@ -707,17 +832,46 @@
     document.getElementById('tPaper').value = data.theme?.paper || '#fbf5e6';
     document.getElementById('tOlive').value = data.theme?.olive || '#4f583d';
     document.getElementById('tGold').value = data.theme?.gold || '#b28d4f';
+
     document.getElementById('functionEditor').innerHTML = (data.events || []).map((e, i) => `
-      <div class="panel" style="margin-bottom:10px">
-        <label class="label">Function ${i+1}</label><input class="field" id="fn${i}name" value="${esc(e.name)}">
+      <div class="panel" style="margin-bottom:12px">
+        <label class="label">Function ${i+1} Name</label><input class="field" id="fn${i}name" value="${esc(e.name)}">
         <label class="label">Date</label><input class="field" id="fn${i}date" value="${esc(e.date)}">
         <label class="label">Time</label><input class="field" id="fn${i}time" value="${esc(e.time)}">
         <label class="label">Venue</label><input class="field" id="fn${i}venue" value="${esc(e.venue)}">
         <label class="label">Dress Code</label><input class="field" id="fn${i}dress" value="${esc(e.dress)}">
         <label class="label">3 Colours (hex)</label><input class="field" id="fn${i}colors" value="${(e.colors||[]).join(',')}">
+        <label class="label">Custom Card Photo (Optional — replaces text)</label>
+        ${e.image ? `<img src="${e.image}" style="width:100%;max-height:140px;object-fit:cover;border-radius:6px;margin:6px 0">` : ''}
+        <input class="field" type="file" id="fn${i}file" accept="image/*">
+        <button class="btn soft" style="padding:7px 14px;font-size:10px" onclick="uploadEventPhoto(${i})">Upload Card Photo</button>
+        ${e.image ? `<button class="btn outline" style="padding:7px 14px;font-size:10px" onclick="removeEventPhoto(${i})">Use Text Instead</button>` : ''}
       </div>`).join('');
     renderAdminPhotos();
   }
+
+  async function uploadEventPhoto(i) {
+    const file = document.getElementById(`fn${i}file`).files[0];
+    if (!file) return showToast('Select an image first');
+    showToast('Uploading function photo...');
+    const fd = new FormData(); fd.append('photo', file);
+    const res = await fetch(`${API_BASE}/api/admin/event-photo/${i}`, {
+      method: 'POST', headers: { Authorization: `Bearer ${adminToken}` }, body: fd
+    });
+    const out = await res.json();
+    if (out.success) { data.events = out.events; render(); fillAdmin(); showToast('✅ Function photo updated!'); }
+  }
+
+  async function removeEventPhoto(i) {
+    data.events[i].image = '';
+    const res = await fetch(`${API_BASE}/api/admin/invite`, {
+      method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${adminToken}` },
+      body: JSON.stringify({ events: data.events })
+    });
+    const out = await res.json();
+    if (out.success) { data = out.data; render(); fillAdmin(); showToast('Switched back to text card'); }
+  }
+
   function renderAdminPhotos() {
     document.getElementById('adminPhotoList').innerHTML = (data.photos || []).map(p => `
       <div class="photo"><img src="${p.url}"><button class="del-btn" onclick="deleteCouplePhoto('${encodeURIComponent(p.publicId)}')">×</button></div>`).join('');
@@ -739,6 +893,7 @@
   }
   async function saveFunctions() {
     const events = data.events.map((e, i) => ({
+      ...e,
       name: document.getElementById(`fn${i}name`).value, date: document.getElementById(`fn${i}date`).value,
       time: document.getElementById(`fn${i}time`).value, venue: document.getElementById(`fn${i}venue`).value,
       dress: document.getElementById(`fn${i}dress`).value, colors: document.getElementById(`fn${i}colors`).value.split(',').map(x => x.trim()).slice(0, 3)
