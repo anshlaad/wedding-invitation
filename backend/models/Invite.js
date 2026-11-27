@@ -25,7 +25,8 @@ const InviteSchema = new mongoose.Schema({
   theme: {
     paper: { type: String, default: '#fbf5e8' },
     olive: { type: String, default: '#596344' },
-    gold: { type: String, default: '#b08b4b' }
+    gold: { type: String, default: '#b08b4b' },
+    cornerPng: { type: String, default: '' }
   },
   events: {
     type: [
