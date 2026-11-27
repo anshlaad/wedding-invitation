@@ -8,7 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root{
-      --bg:#dfd5bc; --paper:#fbf5e6; --paper2:#f4ead5; --olive:#4a5338; --olive-deep:#39442b; --gold:#b28d4f;
+      --bg:#dfd5bc; --paper:#fbf5e6; --paper2:#f4ead5; --olive:#4a5338; --olive-deep:#38432b; --gold:#b28d4f;
       --ink:#3d4232; --muted:#787462; --line:#ded3ba; --white:#fffdf8;
     }
     *{box-sizing:border-box}
@@ -22,58 +22,105 @@
     button,input,textarea,select{font:inherit}
     button{cursor:pointer}
 
-    /* Starting "TAP TO OPEN" Envelope Cover (Matches Attached Photo) */
+    /* Animated Split-Door Embossed Botanical Cover ("TAP TO OPEN") */
     .open-gate{
       position:fixed; inset:0; z-index:45;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(166,184,132,0.22), transparent 45%),
-        radial-gradient(circle at 80% 75%, rgba(212,175,98,0.18), transparent 50%),
-        linear-gradient(160deg, #4b573b 0%, #38432b 55%, #2b3420 100%);
-      display:flex; align-items:center; justify-content:center;
       max-width:440px; margin:auto; left:0; right:0;
       overflow:hidden; cursor:pointer;
-      transition:opacity .85s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1), visibility .85s;
+      perspective:1200px;
+      transition:visibility .95s ease;
     }
     .open-gate.unlocked{
-      opacity:0; transform:scale(1.06); visibility:hidden; pointer-events:none;
+      visibility:hidden; pointer-events:none;
     }
-    .gate-botanicals{
-      position:absolute; inset:0; pointer-events:none; opacity:.55;
-    }
-    /* Golden Ribbon / Seam running down the cover */
-    .gate-ribbon-v{
-      position:absolute; top:0; bottom:0; left:50%; width:18px; transform:translateX(-50%);
-      background:linear-gradient(90deg,#8d6828 0%,#e5c67b 35%,#fff0be 50%,#b68d3e 78%,#73521c 100%);
-      box-shadow:0 0 18px rgba(0,0,0,0.35), inset 0 0 2px rgba(255,255,255,0.6);
+    .gate-door{
+      position:absolute; top:0; bottom:0; width:50%;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(196,212,162,0.22), transparent 45%),
+        radial-gradient(circle at 75% 78%, rgba(226,192,115,0.16), transparent 50%),
+        linear-gradient(165deg, #556343 0%, #3d482e 52%, #2c3521 100%);
+      box-shadow:inset 0 0 40px rgba(0,0,0,0.35);
+      transition:transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity .9s ease;
+      will-change:transform;
+      overflow:hidden;
       z-index:2;
     }
-    .gate-ribbon-v:before{
-      content:''; position:absolute; top:0; bottom:0; left:4px; right:4px;
-      border-left:1px dotted rgba(92,64,18,0.65); border-right:1px dotted rgba(92,64,18,0.65);
+    .gate-door.left{
+      left:0;
+      transform-origin:left center;
+      border-right:1px solid rgba(235,204,132,0.55);
     }
-    /* Ornate Cream "TAP TO OPEN" Medallion */
+    .gate-door.right{
+      right:0;
+      transform-origin:right center;
+      border-left:1px solid rgba(235,204,132,0.55);
+    }
+    .open-gate.unlocked .gate-door.left{
+      transform:translateX(-102%) rotateY(-12deg);
+    }
+    .open-gate.unlocked .gate-door.right{
+      transform:translateX(102%) rotateY(12deg);
+    }
+
+    /* Embossed Botanical SVG across Both Doors */
+    .gate-art-wrap{
+      position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+    }
+    .open-gate .gate-art-wrap{
+      max-width:440px; left:50%; transform:translateX(-50%); width:440px;
+    }
+
+    /* Center Gold Beaded Seam */
+    .gate-seam{
+      position:absolute; top:0; bottom:0; left:50%; width:14px; transform:translateX(-50%);
+      background:linear-gradient(90deg, #8b6525 0%, #e7c87b 35%, #fff2c4 50%, #b88e3f 80%, #6d4d18 100%);
+      box-shadow:0 0 18px rgba(0,0,0,0.4);
+      z-index:3;
+      transition:opacity .45s ease, transform .6s ease;
+    }
+    .gate-seam:before{
+      content:''; position:absolute; top:0; bottom:0; left:3px; right:3px;
+      border-left:1.5px dotted rgba(84,56,12,0.75);
+      border-right:1.5px dotted rgba(84,56,12,0.75);
+    }
+    .open-gate.unlocked .gate-seam{
+      opacity:0; transform:translateX(-50%) scaleY(0.7);
+    }
+
+    /* Ornate Cream Scalloped Emblem ("TAP TO OPEN") */
     .gate-seal{
-      position:relative; z-index:3;
-      width:190px; padding:22px 18px;
-      background:linear-gradient(180deg,#fffdf7 0%,#f6ecd4 100%);
-      border:2px solid #d4b064;
-      border-radius:42px 14px 42px 14px;
-      box-shadow:0 16px 36px rgba(0,0,0,0.38), 0 0 0 5px rgba(212,176,100,0.22);
+      position:absolute; top:50%; left:50%; transform:translate(-50%, -50%);
+      z-index:4;
+      width:188px; padding:22px 16px;
+      background:linear-gradient(180deg, #fffdf8 0%, #f7edd4 100%);
+      border:1.5px solid #d5b266;
+      border-radius:46px 18px 46px 18px;
+      box-shadow:
+        0 18px 40px rgba(0,0,0,0.42),
+        0 0 0 5px rgba(251,245,230,0.25),
+        inset 0 0 0 3px rgba(178,141,79,0.22);
       text-align:center;
-      animation:sealPulse 2.6s ease-in-out infinite;
+      animation:sealFloat 2.8s ease-in-out infinite;
+      transition:opacity .45s ease, transform .55s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    @keyframes sealPulse{
-      0%,100%{transform:scale(1)}
-      50%{transform:scale(1.035)}
+    @keyframes sealFloat{
+      0%,100%{transform:translate(-50%, -50%) scale(1)}
+      50%{transform:translate(-50%, -52%) scale(1.03)}
+    }
+    .open-gate.unlocked .gate-seal{
+      opacity:0; transform:translate(-50%, -50%) scale(0.72) rotate(-8deg);
+    }
+    .gate-seal-flourish{
+      font-size:12px; color:var(--gold); letter-spacing:4px;
     }
     .gate-seal-title{
       font-family:'Cinzel Decorative',serif; font-size:15px; font-weight:700;
-      letter-spacing:2.2px; color:var(--olive); line-height:1.45;
-      margin:6px 0 4px;
+      letter-spacing:2.4px; color:var(--olive); line-height:1.5;
+      margin:6px 0;
     }
     .gate-seal-sub{
-      font:10px 'DM Sans',sans-serif; letter-spacing:2.4px; text-transform:uppercase;
-      color:var(--gold);
+      font:9.5px 'DM Sans',sans-serif; letter-spacing:2.2px; text-transform:uppercase;
+      color:var(--muted);
     }
 
     /* Continuous Unbroken Single Cream Sheet */
@@ -352,21 +399,47 @@
 </head>
 <body>
 
-<!-- Starting "TAP TO OPEN" Botanical Envelope Gate -->
+<!-- Animated Split-Door Embossed Botanical Cover ("TAP TO OPEN") -->
 <div class="open-gate" id="openGate" onclick="openInviteGate()">
-  <svg class="gate-botanicals" viewBox="0 0 400 800" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M-20 80 C70 60, 140 120, 160 210 C95 205, 35 165, -20 80Z" fill="#9fb07d"/>
-    <path d="M90 -10 C75 65, 110 130, 175 150 C175 80, 145 20, 90 -10Z" fill="#b6c496"/>
-    <path d="M420 260 C320 250, 250 310, 230 400 C300 395, 365 350, 420 260Z" fill="#9fb07d"/>
-    <path d="M-10 560 C85 540, 150 600, 175 695 C100 685, 35 640, -10 560Z" fill="#b6c496"/>
-    <path d="M410 640 C310 615, 235 675, 210 770 C285 765, 355 725, 410 640Z" fill="#9fb07d"/>
-    <path d="M120 790 C130 700, 185 640, 275 620 C265 700, 215 760, 120 790Z" fill="#c7b278" opacity=".65"/>
+  <div class="gate-door left"></div>
+  <div class="gate-door right"></div>
+
+  <!-- Rich Embossed Olive Leaves & Golden Stems across the Cover -->
+  <svg class="gate-art-wrap" viewBox="0 0 440 860" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="rgba(222,196,134,0.34)" stroke-width="1.3">
+      <!-- Top-left branch -->
+      <path d="M-25 45 C55 55, 115 110, 145 190" fill="none"/>
+      <path d="M18 52 C42 22, 82 16, 108 38 C76 54, 44 62, 18 52Z" fill="rgba(162,182,126,0.28)"/>
+      <path d="M58 82 C92 64, 132 72, 148 102 C114 110, 82 104, 58 82Z" fill="rgba(143,165,108,0.25)"/>
+      <path d="M92 128 C128 118, 162 138, 170 172 C136 170, 108 156, 92 128Z" fill="rgba(198,172,108,0.22)"/>
+
+      <!-- Mid-left botanical -->
+      <path d="M-20 340 C48 335, 96 375, 118 438" fill="none"/>
+      <path d="M22 342 C46 314, 86 312, 108 336 C78 352, 46 356, 22 342Z" fill="rgba(162,182,126,0.25)"/>
+      <path d="M56 378 C88 364, 124 378, 134 408 C102 412, 74 402, 56 378Z" fill="rgba(143,165,108,0.22)"/>
+
+      <!-- Right-side cascading leaves -->
+      <path d="M460 195 C375 205, 315 260, 285 340" fill="none"/>
+      <path d="M415 202 C390 172, 350 166, 324 188 C356 204, 388 212, 415 202Z" fill="rgba(162,182,126,0.26)"/>
+      <path d="M375 235 C340 218, 302 226, 286 256 C320 264, 352 258, 375 235Z" fill="rgba(198,172,108,0.22)"/>
+
+      <!-- Bottom-left & Bottom-right lush foliage -->
+      <path d="M-25 690 C55 670, 125 715, 165 815" fill="none"/>
+      <path d="M15 682 C38 646, 82 638, 112 664 C78 684, 44 694, 15 682Z" fill="rgba(162,182,126,0.3)"/>
+      <path d="M68 725 C106 708, 146 722, 162 756 C126 762, 92 750, 68 725Z" fill="rgba(198,172,108,0.24)"/>
+
+      <path d="M465 655 C375 645, 305 695, 265 800" fill="none"/>
+      <path d="M420 652 C392 618, 348 614, 320 642 C356 660, 390 666, 420 652Z" fill="rgba(162,182,126,0.28)"/>
+      <path d="M365 698 C326 682, 286 698, 272 734 C308 738, 342 726, 365 698Z" fill="rgba(143,165,108,0.25)"/>
+    </g>
   </svg>
-  <div class="gate-ribbon-v"></div>
+
+  <div class="gate-seam"></div>
+
   <div class="gate-seal">
-    <div class="gate-seal-sub">✦ WEDDING INVITE ✦</div>
+    <div class="gate-seal-flourish">✦ ❀ ✦</div>
     <div class="gate-seal-title">TAP TO<br>OPEN</div>
-    <div class="gate-seal-sub" style="margin-top:4px">❀</div>
+    <div class="gate-seal-sub">Wedding Invitation</div>
   </div>
 </div>
 
@@ -621,7 +694,7 @@
   let data = null;
   let adminToken = localStorage.getItem('wedding_admin_token') || '';
 
-  // Tap-to-Open Cover Gate
+  // Animated Split-Door Gate Open
   function openInviteGate() {
     document.getElementById('openGate').classList.add('unlocked');
     petals(7);
