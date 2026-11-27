@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --paper:#fbf5e8; --paper2:#f5ecd8; --olive:#596344; --gold:#b08b4b;
+      --ink:#3f4435; --muted:#777563; --line:#ded4bd; --white:#fffdf7;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:'Cormorant Garamond',serif}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    .page{max-width:480px;margin:auto;overflow:hidden;background:var(--paper);box-shadow:0 0 45px #5b51301a;min-height:100vh}
+    .screen{min-height:100svh;padding:28px 22px;display:flex;flex-direction:column;justify-content:center;position:relative;text-align:center;border-bottom:1px solid #e7dec9}
+    .eyebrow{font:10px 'DM Sans',sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+    h1,h2,h3{font-family:'Cinzel',serif;font-weight:500;margin:12px 0;color:var(--olive)}
+    h1{font-size:clamp(34px,9vw,48px);line-height:1.15}
+    h2{font-size:25px}
+    p{font-size:18px;line-height:1.4;margin:8px 0}
+    .small{font-size:14px;color:var(--muted)}
+    .ganesh{font-size:52px;color:var(--gold);margin-bottom:10px}
+    .shloka{max-width:330px;margin:16px auto;font-size:19px;line-height:1.7}
+    .shloka span{opacity:0;display:inline-block;transition:opacity .6s ease}
+    .shloka span.show{opacity:1}
+    .ornament{color:var(--gold);letter-spacing:8px;margin:14px}
+    .btn{border:1px solid var(--olive);background:var(--olive);color:#fff9e9;border-radius:3px;padding:12px 20px;font:11px 'DM Sans',sans-serif;letter-spacing:1.4px;text-transform:uppercase;display:inline-block;margin:8px 3px;text-decoration:none}
+    .btn.outline{background:transparent;color:var(--olive)}
+    .btn:disabled{opacity:.5;cursor:not-allowed}
+    .scroll-wrap{margin:24px auto 12px;width:100%;max-width:330px;position:relative;cursor:pointer}
+    .scroll{height:170px;border:1px solid #d7c49c;background:linear-gradient(90deg,#eee2c7,#fff9e9 12%,#fff9e9 88%,#eee2c7);box-shadow:0 10px 28px #54432218;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:24px;position:relative;overflow:hidden;transition:height .9s ease}
+    .scroll:before,.scroll:after{content:'';position:absolute;left:5%;right:5%;height:14px;background:linear-gradient(#80602c,#d4b56e,#8e6a31);border-radius:9px;box-shadow:0 3px 5px #4c351e44}
+    .scroll:before{top:0} .scroll:after{bottom:0}
+    .scroll.open{height:445px}
+    .scroll .monogram{font:42px 'Cinzel',serif;color:var(--olive);border-bottom:1px solid var(--gold);padding:0 18px 10px}
+    .scroll .invite-copy{opacity:0;transform:translateY(14px);transition:all .8s .25s;pointer-events:none}
+    .scroll.open .invite-copy{opacity:1;transform:none;pointer-events:auto}
+    .date-btn{background:transparent;border:1px solid var(--gold);border-radius:30px;padding:9px 18px;font:12px 'DM Sans',sans-serif;letter-spacing:1.6px;color:var(--olive);margin:12px 0;cursor:pointer}
+    .section-head{margin-bottom:16px}
+    .section-head p{color:var(--muted)}
+    .family{font-size:20px;line-height:1.65}
+    .cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;scrollbar-width:none}
+    .cards::-webkit-scrollbar{display:none}
+    .event-col{flex:0 0 80%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center}
+    .event{width:100%;background:var(--white);border:1px solid var(--line);padding:24px 18px;min-height:240px;text-align:center;box-shadow:0 8px 22px #5b513010;cursor:pointer}
+    .event .num{font:10px 'DM Sans',sans-serif;letter-spacing:2px;color:var(--gold)}
+    .event h3{font-size:22px}
+    .theme-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--white);border-radius:30px;padding:6px 14px;font:11px 'DM Sans',sans-serif;color:var(--olive);margin-top:10px}
+    .dots{display:inline-flex;gap:5px}
+    .dot{width:13px;height:13px;border-radius:50%;border:1px solid #0002;display:inline-block}
+    .gallery{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 0;scrollbar-width:none}
+    .gallery::-webkit-scrollbar{display:none}
+    .photo{flex:0 0 72%;height:260px;scroll-snap-align:center;background:linear-gradient(145deg,#e8ddc3,#c8c3a2);display:flex;align-items:center;justify-content:center;color:#fff;font:12px 'DM Sans',sans-serif;position:relative;overflow:hidden;border-radius:4px}
+    .photo img{width:100%;height:100%;object-fit:cover}
+    .photo .tick{position:absolute;top:8px;right:8px;background:#3a7d44;color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px}
+    .photo .del-btn{position:absolute;top:8px;right:8px;background:#a83232;color:#fff;border:0;border-radius:50%;width:26px;height:26px;font-size:14px}
+    .panel{background:var(--white);border:1px solid var(--line);padding:20px;text-align:left;margin:10px 0;border-radius:4px}
+    .field{display:block;width:100%;padding:11px 12px;border:1px solid var(--line);background:#fffefa;color:var(--ink);margin:6px 0 13px;font:14px 'DM Sans',sans-serif;border-radius:3px}
+    .label{font:10px 'DM Sans',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--olive);display:block}
+    textarea.field{min-height:85px;resize:vertical}
+    .wish-item{border-top:1px solid var(--line);padding:12px 0;text-align:left}
+    .wish-item p{font-size:16px;font-style:italic;margin:0 0 4px}
+    .wish-item span{font:11px 'DM Sans',sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)}
+    .mapbox{border:1px solid var(--line);padding:24px;background:var(--paper2);border-radius:4px}
+    .upload-box{border:1.5px dashed var(--gold);padding:26px 16px;text-align:center;border-radius:6px;cursor:pointer;background:var(--paper)}
+    .progress-bar{height:6px;background:#e5dcc6;border-radius:4px;overflow:hidden;margin:12px 0;display:none}
+    .progress-fill{height:100%;width:0;background:var(--olive);transition:width .3s}
+    .footer{padding:45px 20px;text-align:center}
+    .admin-fab{position:fixed;right:14px;bottom:14px;z-index:20;background:#333b2b;color:#fff;border:0;border-radius:50px;padding:11px 16px;font:11px 'DM Sans',sans-serif;box-shadow:0 4px 15px #0003}
+    .modal{position:fixed;inset:0;background:#17190fd9;z-index:40;display:none;align-items:center;justify-content:center;padding:14px}
+    .modal.show{display:flex}
+    .modal-card{background:var(--paper);width:min(100%,480px);max-height:92svh;overflow:auto;padding:22px;text-align:left;position:relative;border-radius:6px}
+    .close{float:right;border:0;background:none;font-size:26px;color:var(--olive)}
+    .admin-tabs{display:flex;gap:6px;overflow:auto;margin:14px 0}
+    .tab{white-space:nowrap;border:1px solid var(--line);background:transparent;padding:8px 11px;font:10px 'DM Sans',sans-serif;text-transform:uppercase}
+    .tab.active{background:var(--olive);color:#fff}
+    .admin-pane{display:none} .admin-pane.active{display:block}
+    .color-row{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+    .color-row input[type=color]{width:46px;height:36px;border:1px solid var(--line);padding:2px;background:#fff}
+    .petal{position:fixed;top:-30px;z-index:60;pointer-events:none;font-size:20px;animation:fall linear forwards;opacity:.92}
+    @keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(720deg);opacity:.1}}
+    .hidden{display:none!important}
+    .toast{position:fixed;bottom:68px;left:50%;transform:translateX(-50%);background:#303927;color:#fff;padding:10px 16px;border-radius:4px;z-index:80;font:12px 'DM Sans',sans-serif;opacity:0;transition:.3s;pointer-events:none;text-align:center}
+    .toast.show{opacity:1}
+    .topmark{position:absolute;top:16px;right:18px;font:10px 'DM Sans',sans-serif;letter-spacing:2px;color:#a99a79}
+  </style>
+</head>
+<body>
+<main class="page">
+  <!-- 1. Shri Ganesh -->
+  <section class="screen" id="ganesh">
+    <div class="topmark" id="topMark">V ✦ R</div>
+    <div class="ganesh">ॐ</div>
+    <div class="eyebrow">॥ श्री गणेशाय नमः ॥</div>
+    <div class="shloka" id="shloka"></div>
+    <div class="ornament">✦ ❀ ✦</div>
+    <p class="small">With the blessings of the Almighty</p>
+    <button class="btn outline" onclick="document.getElementById('scrollSection').scrollIntoView({behavior:'smooth'})">Begin the invitation ↓</button>
+  </section>
+
+  <!-- 2. Interactive Scroll -->
+  <section class="screen" id="scrollSection">
+    <div class="eyebrow">A celebration of love</div>
+    <div class="scroll-wrap" onclick="unroll()">
+      <div class="scroll" id="scroll">
+        <div class="monogram" id="monogram">V & R</div>
+        <div class="invite-copy">
+          <div class="eyebrow" style="margin-top:10px">Wedding Invitation</div>
+          <h1 id="coupleNames">Vipul<br>&<br>Ragini</h1>
+          <p id="inviteLine" class="small"></p>
+          <button class="date-btn" id="weddingDateBtn" onclick="event.stopPropagation();addCalendar()">📅 29 JANUARY 2027</button>
+          <div class="small" style="font-size:12px;margin-top:-6px">Tap date to add to your calendar</div>
+          <p id="heroVenue" style="margin-top:10px;font-size:17px"></p>
+        </div>
+      </div>
+    </div>
+    <button class="btn" id="unrollBtn" onclick="unroll()">Tap the scroll to open</button>
+  </section>
+
+  <!-- 3. Blessings & Families -->
+  <section class="screen">
+    <div class="eyebrow">With the blessings of</div>
+    <div class="ornament">❧ ❀ ❧</div>
+    <h2 id="blessingNames">Our beloved grandparents</h2>
+    <p class="family" id="familyText"></p>
+    <h2 id="familyCouple">Vipul & Ragini</h2>
+    <div class="ornament">✦</div>
+  </section>
+
+  <!-- 4. Celebrations + Dress Code -->
+  <section class="screen" id="celebrations">
+    <div class="section-head">
+      <div class="eyebrow">Save the dates</div>
+      <h2>The Celebrations</h2>
+      <p>Swipe & tap any card for details</p>
+    </div>
+    <div class="cards" id="eventCards"></div>
+    <div class="small">← Swipe cards →</div>
+  </section>
+
+  <!-- 5. Pre-Wedding Shoot -->
+  <section class="screen">
+    <div class="section-head">
+      <div class="eyebrow">Our favourite moments</div>
+      <h2>Pre-Wedding Shoot</h2>
+      <p>A little glimpse into our story</p>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <!-- 6. Send Your Wishes (DB + Auto WhatsApp) -->
+  <section class="screen" id="wishes">
+    <div class="section-head">
+      <div class="eyebrow" id="wishFor">For the couple</div>
+      <h2>Send Your Wishes</h2>
+      <p>Your blessings go straight to our heart & WhatsApp</p>
+    </div>
+    <div class="panel">
+      <label class="label">Your name</label>
+      <input class="field" id="wishName" placeholder="Enter your name">
+      <label class="label">Your message</label>
+      <textarea class="field" id="wishMessage" placeholder="Write your wishes here..."></textarea>
+      <button class="btn" id="wishBtn" onclick="sendWish()">Send wishes</button>
+      <div id="wishList" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- 7. Guest Photo Album (Cloudinary) -->
+  <section class="screen" id="guestPhotos">
+    <div class="section-head">
+      <div class="eyebrow">Wedding Album</div>
+      <h2>Share Your Photos</h2>
+      <p>Clicked a lovely moment? Add it to our album</p>
+    </div>
+    <div class="panel">
+      <div class="upload-box" onclick="document.getElementById('photoInput').click()">
+        <div style="font-size:28px">📷</div>
+        <p style="margin:6px 0 2px">Tap to add photos of the couple</p>
+        <span class="small">Saved directly to our wedding album</span>
+      </div>
+      <input type="file" id="photoInput" accept="image/*" multiple class="hidden" onchange="uploadGuestPhotos(event)">
+      <div class="progress-bar" id="uploadBar"><div class="progress-fill" id="uploadFill"></div></div>
+      <div id="guestGallery" class="gallery" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- 8. Venue & Maps -->
+  <section class="screen">
+    <div class="section-head">
+      <div class="eyebrow">Join us</div>
+      <h2>Wedding Venue</h2>
+      <p id="venueName"></p>
+    </div>
+    <div class="mapbox">
+      <div class="ornament">⌖</div>
+      <h3 id="venueCity"></h3>
+      <p id="venueAddress" class="small"></p>
+      <a class="btn" id="mapsBtn" target="_blank" rel="noopener">Open in Google Maps</a>
+    </div>
+  </section>
+
+  <!-- 9. RSVP (DB + Auto WhatsApp) -->
+  <section class="screen">
+    <div class="eyebrow">Kindly respond</div>
+    <h2>RSVP</h2>
+    <p>Let us know if you can celebrate with us</p>
+    <div class="panel">
+      <label class="label">Your name</label>
+      <input class="field" id="rsvpName" placeholder="Full name">
+      <label class="label">Phone number</label>
+      <input class="field" id="rsvpPhone" placeholder="Mobile number">
+      <label class="label">Attendance</label>
+      <select class="field" id="rsvpAttend">
+        <option>Joyfully accepts</option>
+        <option>Regretfully declines</option>
+      </select>
+      <button class="btn" id="rsvpBtn" onclick="sendRsvp()">Confirm RSVP</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="ornament">❀ ✦ ❀</div>
+    <h2 id="footerNames">Vipul & Ragini</h2>
+    <p>We can't wait to celebrate with you!</p>
+    <div class="eyebrow" id="footerDate"></div>
+  </footer>
+</main>
+
+<button class="admin-fab" onclick="openAdmin()">⚙ Admin</button>
+<div class="toast" id="toast"></div>
+
+<!-- Event Fullscreen Modal -->
+<div class="modal" id="eventModal" onclick="if(event.target===this)closeEvent()">
+  <div class="modal-card">
+    <button class="close" onclick="closeEvent()">×</button>
+    <div id="eventDetail"></div>
+  </div>
+</div>
+
+<!-- Admin Panel Modal -->
+<div class="modal" id="adminModal">
+  <div class="modal-card">
+    <button class="close" onclick="closeAdmin()">×</button>
+    <div class="eyebrow">Live Controls</div>
+    <h2>Wedding Admin</h2>
+
+    <div id="loginBox">
+      <label class="label">Admin Password</label>
+      <input class="field" id="adminPass" type="password" placeholder="Enter admin password">
+      <button class="btn" onclick="adminLogin()">Login</button>
+    </div>
+
+    <div id="adminContent" class="hidden">
+      <div class="admin-tabs">
+        <button class="tab active" onclick="tab('general',this)">Details</button>
+        <button class="tab" onclick="tab('theme',this)">Theme</button>
+        <button class="tab" onclick="tab('functions',this)">Functions</button>
+        <button class="tab" onclick="tab('photos',this)">Photos</button>
+        <button class="tab" onclick="tab('family',this)">Family</button>
+      </div>
+
+      <!-- Details -->
+      <div class="admin-pane active" id="pane-general">
+        <label class="label">Groom Name</label><input class="field" id="aGroom">
+        <label class="label">Bride Name</label><input class="field" id="aBride">
+        <label class="label">Wedding Date</label><input class="field" id="aDate" type="date">
+        <label class="label">Invitation Line</label><textarea class="field" id="aLine"></textarea>
+        <label class="label">Venue Name</label><input class="field" id="aVenue">
