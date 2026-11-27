@@ -271,3 +271,403 @@
         <label class="label">Wedding Date</label><input class="field" id="aDate" type="date">
         <label class="label">Invitation Line</label><textarea class="field" id="aLine"></textarea>
         <label class="label">Venue Name</label><input class="field" id="aVenue">
+        <label class="label">City / State</label><input class="field" id="aCity">
+        <label class="label">Full Address</label><textarea class="field" id="aAddress"></textarea>
+        <label class="label">Google Maps Link (optional)</label><input class="field" id="aMaps" placeholder="https://maps.google.com/...">
+        <button class="btn" onclick="saveAdminData()">Save Details</button>
+      </div>
+
+      <!-- Theme -->
+      <div class="admin-pane" id="pane-theme">
+        <div class="color-row"><input type="color" id="tPaper"><label class="label">Paper Background Colour</label></div>
+        <div class="color-row"><input type="color" id="tOlive"><label class="label">Heading / Primary Colour</label></div>
+        <div class="color-row"><input type="color" id="tGold"><label class="label">Gold Accent Colour</label></div>
+        <button class="btn" onclick="saveAdminData()">Save Theme</button>
+      </div>
+
+      <!-- Functions -->
+      <div class="admin-pane" id="pane-functions">
+        <div id="functionEditor"></div>
+        <button class="btn" onclick="saveFunctions()">Save Functions</button>
+      </div>
+
+      <!-- Photos (Cloudinary) -->
+      <div class="admin-pane" id="pane-photos">
+        <label class="label">Upload Pre-Wedding Photos (Cloudinary)</label>
+        <input class="field" type="file" id="adminPhotosInput" accept="image/*" multiple>
+        <button class="btn" id="uploadAdminBtn" onclick="uploadCouplePhotos()">Upload to Cloudinary</button>
+        <div id="adminPhotoList" class="gallery" style="margin-top:12px"></div>
+      </div>
+
+      <!-- Family -->
+      <div class="admin-pane" id="pane-family">
+        <label class="label">Grandparents / Blessings</label><input class="field" id="aBless">
+        <label class="label">Parents & Family Text</label><textarea class="field" id="aFamily"></textarea>
+        <button class="btn" onclick="saveAdminData()">Save Family</button>
+      </div>
+
+      <button class="btn outline" style="margin-top:14px" onclick="adminLogout()">Logout</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ⚠️ Render deploy ke baad is URL ko apne Render URL se replace karna!
+  const API_BASE = 'https://wedding-invitation-api-67iu.onrender.com';
+
+  let data = null;
+  let adminToken = localStorage.getItem('wedding_admin_token') || '';
+
+  // Word-by-word Shloka Animation
+  const shlokaWords = 'वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ। निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥'.split(' ');
+  const shlokaEl = document.getElementById('shloka');
+  shlokaEl.innerHTML = shlokaWords.map(w => `<span>${w}&nbsp;</span>`).join('');
+  shlokaEl.querySelectorAll('span').forEach((s, i) => setTimeout(() => s.classList.add('show'), 200 + i * 160));
+
+  function esc(s){ return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function showToast(t){ const x=document.getElementById('toast'); x.textContent=t; x.classList.add('show'); setTimeout(()=>x.classList.remove('show'),2800); }
+
+  // Load Invite from Backend
+  async function loadInvite() {
+    try {
+      const res = await fetch(`${API_BASE}/api/invite`);
+      data = await res.json();
+      render();
+    } catch (e) {
+      showToast('Backend se connect nahi ho paya. Check API_BASE.');
+    }
+  }
+
+  function applyTheme(theme) {
+    if (!theme) return;
+    if (theme.paper) document.documentElement.style.setProperty('--paper', theme.paper);
+    if (theme.olive) document.documentElement.style.setProperty('--olive', theme.olive);
+    if (theme.gold) document.documentElement.style.setProperty('--gold', theme.gold);
+  }
+
+  function render() {
+    if (!data) return;
+    applyTheme(data.theme);
+    document.title = `${data.groom} & ${data.bride} | Wedding Invitation`;
+    document.getElementById('topMark').textContent = `${data.groom[0]} ✦ ${data.bride[0]}`;
+    document.getElementById('monogram').textContent = `${data.groom[0]} & ${data.bride[0]}`;
+    document.getElementById('coupleNames').innerHTML = `${esc(data.groom)}<br>&<br>${esc(data.bride)}`;
+    document.getElementById('familyCouple').textContent = `${data.groom} & ${data.bride}`;
+    document.getElementById('footerNames').textContent = `${data.groom} & ${data.bride}`;
+    document.getElementById('wishFor').textContent = `For ${data.groom} & ${data.bride}`;
+    document.getElementById('inviteLine').textContent = data.line;
+
+    const d = new Date(data.date + 'T12:00:00');
+    const formatted = d.toLocaleDateString('en-IN', { day:'numeric', month:'long', year:'numeric', weekday:'long' });
+    document.getElementById('weddingDateBtn').textContent = `📅 ${formatted}`;
+    document.getElementById('footerDate').textContent = data.date.split('-').reverse().join(' · ');
+
+    document.getElementById('heroVenue').textContent = `${data.venue}, ${data.city}`;
+    document.getElementById('venueName').textContent = data.venue;
+    document.getElementById('venueCity').textContent = data.city;
+    document.getElementById('venueAddress').textContent = data.address;
+    document.getElementById('blessingNames').textContent = data.bless;
+    document.getElementById('familyText').innerHTML = esc(data.family).replaceAll('\n', '<br>');
+
+    const mapUrl = data.maps || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${data.venue} ${data.address} ${data.city}`));
+    document.getElementById('mapsBtn').href = mapUrl;
+
+    // Events
+    document.getElementById('eventCards').innerHTML = (data.events || []).map((e, i) => `
+      <div class="event-col">
+        <article class="event" onclick="openEvent(${i})">
+          <div class="num">CELEBRATION 0${i+1}</div>
+          <h3>${esc(e.name)}</h3>
+          <p>${esc(e.date)}<br>${esc(e.time)}</p>
+          <p class="small">${esc(e.venue)}</p>
+          <button class="btn outline" style="margin-top:10px">View details</button>
+        </article>
+        <div class="theme-pill">
+          <span>${esc(e.dress)}</span>
+          <span class="dots">${(e.colors || []).map(c => `<i class="dot" style="background:${c}"></i>`).join('')}</span>
+        </div>
+      </div>
+    `).join('');
+
+    // Couple Photos
+    document.getElementById('gallery').innerHTML = data.photos?.length
+      ? data.photos.map(p => `<div class="photo"><img src="${p.url}" alt="Couple photo"></div>`).join('')
+      : '<div class="photo">Upload Pre-Wedding Photos in Admin Panel</div>';
+
+    // Guest Photos
+    document.getElementById('guestGallery').innerHTML = (data.guestPhotos || [])
+      .map(p => `<div class="photo"><img src="${p.url}" alt="Guest photo"><div class="tick">✓</div></div>`).join('');
+
+    // Wishes Wall
+    document.getElementById('wishList').innerHTML = (data.wishes || []).slice(0, 8)
+      .map(w => `<div class="wish-item"><p>"${esc(w.message)}"</p><span>${esc(w.name)}</span></div>`).join('');
+  }
+
+  function unroll() {
+    document.getElementById('scroll').classList.add('open');
+    document.getElementById('unrollBtn').textContent = 'Invitation opened';
+    petals(7);
+  }
+
+  function petals(seconds = 7) {
+    const symbols = ['🌹', '🌸', '🌺', '🪷'];
+    for (let i = 0; i < 40; i++) {
+      const el = document.createElement('div');
+      el.className = 'petal';
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.setProperty('--drift', (Math.random() * 180 - 90) + 'px');
+      el.style.animationDuration = (4 + Math.random() * 3.5) + 's';
+      el.style.animationDelay = (Math.random() * seconds * 0.4) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 9500);
+    }
+  }
+
+  function openEvent(i) {
+    const e = data.events[i];
+    document.getElementById('eventDetail').innerHTML = `
+      <div class="eyebrow">The Celebrations</div>
+      <h2>${esc(e.name)}</h2>
+      <p><b>${esc(e.date)}</b> · ${esc(e.time)}</p>
+      <p>${esc(e.venue)}</p>
+      <div class="theme-pill" style="margin:12px 0">
+        <span>Dress Code: ${esc(e.dress)}</span>
+        <span class="dots">${(e.colors || []).map(c => `<i class="dot" style="background:${c}"></i>`).join('')}</span>
+      </div>
+    `;
+    document.getElementById('eventModal').classList.add('show');
+  }
+  function closeEvent(){ document.getElementById('eventModal').classList.remove('show'); }
+
+  function addCalendar() {
+    if (!data) return;
+    const start = data.date.replaceAll('-', '');
+    const end = new Date(new Date(data.date + 'T12:00:00').getTime() + 86400000).toISOString().slice(0, 10).replaceAll('-', '');
+    const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(data.groom + ' & ' + data.bride + "'s Wedding")}&dates=${start}/${end}&location=${encodeURIComponent(data.venue + ', ' + data.city)}`;
+    window.open(url, '_blank', 'noopener');
+  }
+
+  // Send Wish (Saves in MongoDB + Auto WhatsApp)
+  async function sendWish() {
+    const name = document.getElementById('wishName').value.trim();
+    const message = document.getElementById('wishMessage').value.trim();
+    if (!name || !message) return showToast('Please enter your name and wishes');
+    const btn = document.getElementById('wishBtn');
+    btn.disabled = true; btn.textContent = 'Sending...';
+    try {
+      const res = await fetch(`${API_BASE}/api/wishes`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, message })
+      });
+      const out = await res.json();
+      if (out.success) {
+        data.wishes = out.wishes; render();
+        document.getElementById('wishName').value = '';
+        document.getElementById('wishMessage').value = '';
+        showToast('💌 Wishes sent & delivered on WhatsApp!');
+      }
+    } catch { showToast('Error sending wishes'); }
+    btn.disabled = false; btn.textContent = 'Send wishes';
+  }
+
+  // Send RSVP (Saves in MongoDB + Auto WhatsApp)
+  async function sendRsvp() {
+    const name = document.getElementById('rsvpName').value.trim();
+    const phone = document.getElementById('rsvpPhone').value.trim();
+    const attend = document.getElementById('rsvpAttend').value;
+    if (!name || !phone) return showToast('Please enter name and phone');
+    const btn = document.getElementById('rsvpBtn');
+    btn.disabled = true; btn.textContent = 'Submitting...';
+    try {
+      const res = await fetch(`${API_BASE}/api/rsvp`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, phone, attend })
+      });
+      const out = await res.json();
+      if (out.success) {
+        document.getElementById('rsvpName').value = '';
+        document.getElementById('rsvpPhone').value = '';
+        showToast('🎉 RSVP Confirmed!');
+      }
+    } catch { showToast('Error sending RSVP'); }
+    btn.disabled = false; btn.textContent = 'Confirm RSVP';
+  }
+
+  // Upload Guest Photos to Cloudinary
+  async function uploadGuestPhotos(ev) {
+    const files = ev.target.files;
+    if (!files.length) return;
+    const bar = document.getElementById('uploadBar');
+    const fill = document.getElementById('uploadFill');
+    bar.style.display = 'block'; fill.style.width = '40%';
+    const fd = new FormData();
+    [...files].forEach(f => fd.append('photos', f));
+    try {
+      const res = await fetch(`${API_BASE}/api/guest-photos`, { method: 'POST', body: fd });
+      const out = await res.json();
+      fill.style.width = '100%';
+      if (out.success) {
+        data.guestPhotos = out.guestPhotos; render();
+        showToast('✅ Photos added to wedding album!');
+      }
+    } catch { showToast('Upload failed'); }
+    setTimeout(() => { bar.style.display = 'none'; fill.style.width = '0%'; }, 1000);
+  }
+
+  // ---------------- ADMIN PANEL ----------------
+  function openAdmin() {
+    document.getElementById('adminModal').classList.add('show');
+    if (adminToken) {
+      document.getElementById('loginBox').classList.add('hidden');
+      document.getElementById('adminContent').classList.remove('hidden');
+      fillAdmin();
+    }
+  }
+  function closeAdmin(){ document.getElementById('adminModal').classList.remove('show'); }
+
+  async function adminLogin() {
+    const password = document.getElementById('adminPass').value;
+    const res = await fetch(`${API_BASE}/api/admin/login`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password })
+    });
+    const out = await res.json();
+    if (!res.ok) return showToast(out.error || 'Wrong password');
+    adminToken = out.token;
+    localStorage.setItem('wedding_admin_token', adminToken);
+    document.getElementById('loginBox').classList.add('hidden');
+    document.getElementById('adminContent').classList.remove('hidden');
+    fillAdmin();
+  }
+
+  function adminLogout() {
+    adminToken = ''; localStorage.removeItem('wedding_admin_token');
+    document.getElementById('adminContent').classList.add('hidden');
+    document.getElementById('loginBox').classList.remove('hidden');
+    document.getElementById('adminPass').value = '';
+  }
+
+  function tab(id, b) {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.querySelectorAll('.admin-pane').forEach(x => x.classList.remove('active'));
+    document.getElementById('pane-' + id).classList.add('active');
+  }
+
+  function fillAdmin() {
+    if (!data) return;
+    document.getElementById('aGroom').value = data.groom || '';
+    document.getElementById('aBride').value = data.bride || '';
+    document.getElementById('aDate').value = data.date || '';
+    document.getElementById('aLine').value = data.line || '';
+    document.getElementById('aVenue').value = data.venue || '';
+    document.getElementById('aCity').value = data.city || '';
+    document.getElementById('aAddress').value = data.address || '';
+    document.getElementById('aMaps').value = data.maps || '';
+    document.getElementById('aBless').value = data.bless || '';
+    document.getElementById('aFamily').value = data.family || '';
+    document.getElementById('tPaper').value = data.theme?.paper || '#fbf5e8';
+    document.getElementById('tOlive').value = data.theme?.olive || '#596344';
+    document.getElementById('tGold').value = data.theme?.gold || '#b08b4b';
+
+    document.getElementById('functionEditor').innerHTML = (data.events || []).map((e, i) => `
+      <div class="panel">
+        <label class="label">Function ${i+1} Name</label><input class="field" id="fn${i}name" value="${esc(e.name)}">
+        <label class="label">Date</label><input class="field" id="fn${i}date" value="${esc(e.date)}">
+        <label class="label">Time</label><input class="field" id="fn${i}time" value="${esc(e.time)}">
+        <label class="label">Venue</label><input class="field" id="fn${i}venue" value="${esc(e.venue)}">
+        <label class="label">Dress Code</label><input class="field" id="fn${i}dress" value="${esc(e.dress)}">
+        <label class="label">3 Colours (comma separated hex)</label><input class="field" id="fn${i}colors" value="${(e.colors||[]).join(',')}">
+      </div>
+    `).join('');
+
+    renderAdminPhotos();
+  }
+
+  function renderAdminPhotos() {
+    document.getElementById('adminPhotoList').innerHTML = (data.photos || []).map(p => `
+      <div class="photo">
+        <img src="${p.url}">
+        <button class="del-btn" onclick="deleteCouplePhoto('${encodeURIComponent(p.publicId)}')">×</button>
+      </div>
+    `).join('');
+  }
+
+  async function saveAdminData() {
+    const payload = {
+      groom: document.getElementById('aGroom').value.trim(),
+      bride: document.getElementById('aBride').value.trim(),
+      date: document.getElementById('aDate').value,
+      line: document.getElementById('aLine').value.trim(),
+      venue: document.getElementById('aVenue').value.trim(),
+      city: document.getElementById('aCity').value.trim(),
+      address: document.getElementById('aAddress').value.trim(),
+      maps: document.getElementById('aMaps').value.trim(),
+      bless: document.getElementById('aBless').value.trim(),
+      family: document.getElementById('aFamily').value,
+      theme: {
+        paper: document.getElementById('tPaper').value,
+        olive: document.getElementById('tOlive').value,
+        gold: document.getElementById('tGold').value
+      }
+    };
+    const res = await fetch(`${API_BASE}/api/admin/invite`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${adminToken}` },
+      body: JSON.stringify(payload)
+    });
+    const out = await res.json();
+    if (out.success) { data = out.data; render(); showToast('✅ Saved live to Database!'); }
+    else showToast(out.error || 'Error saving');
+  }
+
+  async function saveFunctions() {
+    const events = data.events.map((e, i) => ({
+      name: document.getElementById(`fn${i}name`).value,
+      date: document.getElementById(`fn${i}date`).value,
+      time: document.getElementById(`fn${i}time`).value,
+      venue: document.getElementById(`fn${i}venue`).value,
+      dress: document.getElementById(`fn${i}dress`).value,
+      colors: document.getElementById(`fn${i}colors`).value.split(',').map(x => x.trim()).slice(0, 3)
+    }));
+    const res = await fetch(`${API_BASE}/api/admin/invite`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${adminToken}` },
+      body: JSON.stringify({ events })
+    });
+    const out = await res.json();
+    if (out.success) { data = out.data; render(); showToast('✅ Functions saved!'); }
+  }
+
+  async function uploadCouplePhotos() {
+    const files = document.getElementById('adminPhotosInput').files;
+    if (!files.length) return showToast('Select photos first');
+    const btn = document.getElementById('uploadAdminBtn');
+    btn.disabled = true; btn.textContent = 'Uploading...';
+    const fd = new FormData();
+    [...files].forEach(f => fd.append('photos', f));
+    const res = await fetch(`${API_BASE}/api/admin/photos`, {
+      method: 'POST', headers: { Authorization: `Bearer ${adminToken}` }, body: fd
+    });
+    const out = await res.json();
+    if (out.success) {
+      data.photos = out.photos; render(); renderAdminPhotos();
+      document.getElementById('adminPhotosInput').value = '';
+      showToast('✅ Photos uploaded to Cloudinary!');
+    }
+    btn.disabled = false; btn.textContent = 'Upload to Cloudinary';
+  }
+
+  async function deleteCouplePhoto(encodedId) {
+    const res = await fetch(`${API_BASE}/api/admin/photos/${encodedId}`, {
+      method: 'DELETE', headers: { Authorization: `Bearer ${adminToken}` }
+    });
+    const out = await res.json();
+    if (out.success) { data.photos = out.photos; render(); renderAdminPhotos(); showToast('Photo deleted'); }
+  }
+
+  loadInvite();
+</script>
+</body>
+</html>
