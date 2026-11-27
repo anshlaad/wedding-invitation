@@ -15,6 +15,13 @@ const InviteSchema = new mongoose.Schema({
     type: String,
     default: 'Together with our parents and families\nrequest the pleasure of your company\nat the wedding celebration of'
   },
+  contacts: {
+    type: [{ name: String, phone: String }],
+    default: [
+      { name: 'Shri Contact Person 1', phone: '+91 98XXX XXX01' },
+      { name: 'Shri Contact Person 2', phone: '+91 98XXX XXX02' }
+    ]
+  },
   theme: {
     paper: { type: String, default: '#fbf5e8' },
     olive: { type: String, default: '#596344' },

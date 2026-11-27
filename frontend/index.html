@@ -21,28 +21,26 @@
     button,input,textarea,select{font:inherit}
     button{cursor:pointer}
 
-    /* Full-Page Vertical Snap Container (Card-to-Card Switch) */
+    /* Smooth Free Scroll (No Sudden Snap) */
     .page{
       max-width:440px; margin:auto; height:100svh;
-      overflow-y:scroll; scroll-snap-type:y mandatory;
+      overflow-y:auto; -webkit-overflow-scrolling:touch;
       scroll-behavior:smooth; background:var(--bg);
       box-shadow:0 0 60px rgba(55,44,22,0.22);
       scrollbar-width:none; position:relative;
     }
     .page::-webkit-scrollbar{display:none}
 
-    /* Each Section Snaps Cleanly into View */
     .screen{
-      min-height:100svh; width:100%;
-      scroll-snap-align:start; scroll-snap-stop:always;
-      padding:18px 14px;
+      min-height:96svh; width:100%;
+      padding:22px 14px;
       display:flex; flex-direction:column; justify-content:center; align-items:center;
       position:relative;
     }
 
-    /* Floating 9:16 Printed Cream Card (Exact Screenshot Look) */
+    /* Floating 9:16 Printed Cream Card with Slow Smooth Reveal */
     .card-sheet{
-      width:100%; min-height:calc(100svh - 36px);
+      width:100%; min-height:calc(100svh - 56px);
       background-color:var(--paper);
       background-image:radial-gradient(rgba(178,141,79,0.06) 1px, transparent 0);
       background-size:18px 18px;
@@ -51,27 +49,34 @@
       padding:36px 22px;
       display:flex; flex-direction:column; justify-content:center; align-items:center;
       text-align:center; position:relative; overflow:hidden;
-      opacity:0; transform:translateY(28px) scale(0.96);
-      transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1);
+      opacity:0; transform:translateY(45px) scale(0.97);
+      transition:opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change:opacity, transform;
     }
     .screen.in-view .card-sheet{
       opacity:1; transform:translateY(0) scale(1);
     }
 
-    /* Transparent stage for Celebrations & Pre-Wedding (like screenshots) */
     .stage-sheet{
-      width:100%; min-height:calc(100svh - 36px);
+      width:100%; min-height:calc(100svh - 56px);
       display:flex; flex-direction:column; justify-content:center; align-items:center;
       text-align:center;
-      opacity:0; transform:translateY(28px) scale(0.96);
-      transition:opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1);
+      opacity:0; transform:translateY(45px) scale(0.97);
+      transition:opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change:opacity, transform;
     }
     .screen.in-view .stage-sheet{opacity:1; transform:translateY(0) scale(1)}
 
-    /* Corner Botanicals */
-    .floral-tl,.floral-br{position:absolute; pointer-events:none; opacity:.88; width:135px; height:135px}
-    .floral-tl{top:-8px; left:-8px}
-    .floral-br{bottom:-8px; right:-8px; transform:rotate(180deg)}
+    /* Corner Botanicals (Fixed positioning on all cards) */
+    .floral-tl, .floral-br {
+      position: absolute; pointer-events: none; width: 165px; height: 165px; z-index: 1; opacity: 0.9;
+    }
+    .floral-tl { top: -14px; left: -14px; }
+    .floral-br { bottom: -14px; right: -14px; transform: rotate(180deg); }
+    .card-sheet > *:not(.floral-tl):not(.floral-br) { position: relative; z-index: 2; }
+
+    .contact-list { margin: 10px 0 14px; font-size: 17px; line-height: 1.7; }
+    .contact-list a { color: var(--olive); text-decoration: none; font-weight: 600; }
 
     .eyebrow{
       font:10px 'DM Sans',sans-serif; letter-spacing:3.2px;
@@ -105,7 +110,7 @@
     .btn.outline{background:var(--white); color:var(--olive); border-color:var(--gold)}
     .btn:disabled{opacity:.5}
 
-    /* 3D Paper Scroll with TOP & BOTTOM Rods (Exact Screenshot) */
+    /* 3D Paper Scroll with TOP & BOTTOM Rods */
     .scroll-stage{width:100%; max-width:320px; margin:10px auto; position:relative; cursor:pointer}
     .scroll-rod{
       width:106%; margin-left:-3%; height:18px; border-radius:999px;
@@ -139,7 +144,7 @@
       color:var(--olive); margin:12px 0 4px; cursor:pointer;
     }
 
-    /* Celebrations Swipe Carousel (Exact Screenshot Layout) */
+    /* Celebrations Swipe Carousel */
     .cards{
       display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory;
       width:100%; padding:10px 30px 14px; scrollbar-width:none;
@@ -166,7 +171,7 @@
     .event-poetic{font-style:italic; font-size:17px; color:var(--ink); max-width:230px; margin:0 0 14px}
     .event-title{font-family:'Cinzel Decorative',serif; font-size:28px; color:var(--olive); margin:4px 0 12px}
 
-    /* Below-Card Caption + Colour Theme Pill (Exact Screenshot) */
+    /* Below-Card Caption + Colour Theme Pill */
     .event-caption-name{font-family:'Cinzel Decorative',serif; font-size:19px; color:var(--olive); margin:14px 0 2px}
     .event-caption-time{font-size:16px; color:var(--ink); margin:0 0 12px}
     .theme-pill{
@@ -226,7 +231,7 @@
     .nav-dot{width:7px; height:7px; border-radius:50%; background:rgba(74,83,56,0.28); transition:.3s}
     .nav-dot.active{background:var(--olive); transform:scale(1.25)}
 
-    /* Wishes & Forms (Exact Screenshot Look) */
+    /* Wishes & Forms */
     .form-wrap{width:100%; text-align:left; margin-top:10px}
     .field{
       display:block; width:100%; padding:11px 14px;
@@ -310,8 +315,6 @@
   <!-- 1. Shri Ganesh -->
   <section class="screen in-view" id="ganesh">
     <div class="card-sheet">
-      <svg class="floral-tl" viewBox="0 0 120 120" fill="none"><path d="M5 10 C30 5, 55 20, 62 45 C40 42, 18 30, 5 10Z" fill="#b28d4f" opacity=".28"/><circle cx="26" cy="24" r="16" fill="#c96b7c" opacity=".4"/><circle cx="48" cy="14" r="9" fill="#d99c26" opacity=".32"/></svg>
-      <svg class="floral-br" viewBox="0 0 120 120" fill="none"><path d="M5 10 C30 5, 55 20, 62 45 C40 42, 18 30, 5 10Z" fill="#b28d4f" opacity=".28"/><circle cx="26" cy="24" r="16" fill="#c96b7c" opacity=".4"/><circle cx="48" cy="14" r="9" fill="#d99c26" opacity=".32"/></svg>
       <div class="ganesh-om">ॐ</div>
       <div class="eyebrow">॥ श्री गणेशाय नमः ॥</div>
       <div class="shloka" id="shloka"></div>
@@ -321,11 +324,9 @@
     </div>
   </section>
 
-  <!-- 2. Interactive Paper Scroll (Top + Bottom Rods) -->
+  <!-- 2. Interactive Paper Scroll -->
   <section class="screen" id="scrollSection">
     <div class="card-sheet">
-      <svg class="floral-tl" viewBox="0 0 120 120" fill="none"><circle cx="22" cy="22" r="18" fill="#b84c65" opacity=".35"/><circle cx="45" cy="14" r="10" fill="#596344" opacity=".25"/></svg>
-      <svg class="floral-br" viewBox="0 0 120 120" fill="none"><circle cx="28" cy="28" r="22" fill="#c96b7c" opacity=".42"/><circle cx="56" cy="18" r="12" fill="#b28d4f" opacity=".3"/></svg>
       <div class="scroll-stage" onclick="unroll()">
         <div class="scroll-rod"></div>
         <div class="scroll-paper" id="scroll">
@@ -347,8 +348,6 @@
   <!-- 3. Blessings & Families -->
   <section class="screen">
     <div class="card-sheet">
-      <svg class="floral-tl" viewBox="0 0 120 120" fill="none"><circle cx="22" cy="22" r="16" fill="#c96b7c" opacity=".35"/></svg>
-      <svg class="floral-br" viewBox="0 0 120 120" fill="none"><circle cx="22" cy="22" r="16" fill="#c96b7c" opacity=".35"/></svg>
       <div class="eyebrow">With the blessings of</div>
       <div class="ornament">❧ ❀ ❧</div>
       <h2 id="blessingNames">Our beloved grandparents</h2>
@@ -358,7 +357,7 @@
     </div>
   </section>
 
-  <!-- 4. The Celebrations (Exact Screenshot Carousel) -->
+  <!-- 4. The Celebrations -->
   <section class="screen" id="celebrations" style="padding:18px 0">
     <div class="stage-sheet">
       <div class="eyebrow">Save the dates</div>
@@ -367,7 +366,7 @@
     </div>
   </section>
 
-  <!-- 5. Pre-Wedding Shoot (Arrows + Dots + Download) -->
+  <!-- 5. Pre-Wedding Shoot -->
   <section class="screen" style="padding:18px 0">
     <div class="stage-sheet">
       <h2>Pre-Wedding Shoot</h2>
@@ -384,7 +383,6 @@
   <!-- 6. Send Your Wishes -->
   <section class="screen" id="wishes">
     <div class="card-sheet">
-      <svg class="floral-tl" viewBox="0 0 120 120" fill="none"><circle cx="24" cy="24" r="18" fill="#c96b7c" opacity=".4"/><circle cx="50" cy="14" r="10" fill="#b28d4f" opacity=".3"/></svg>
       <div class="eyebrow" id="wishFor">For the couple</div>
       <h2>Send Your Wishes</h2>
       <div class="form-wrap">
@@ -418,8 +416,6 @@
   <!-- 8. Venue + RSVP + Copyright Footer -->
   <section class="screen">
     <div class="card-sheet">
-      <svg class="floral-tl" viewBox="0 0 120 120" fill="none"><circle cx="22" cy="22" r="16" fill="#c96b7c" opacity=".38"/></svg>
-      <svg class="floral-br" viewBox="0 0 120 120" fill="none"><circle cx="24" cy="24" r="18" fill="#c96b7c" opacity=".38"/></svg>
       <div class="eyebrow">Join us at</div>
       <h2 id="venueName">Wedding Venue</h2>
       <p id="venueCity" style="margin:2px 0"></p>
@@ -429,6 +425,7 @@
       <div style="width:100%;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
         <h2 style="margin-bottom:4px">RSVP</h2>
         <p class="italic small">Your gracious presence will make our celebration truly special</p>
+        <div class="contact-list" id="rsvpContacts"></div>
         <div class="form-wrap">
           <input class="field" id="rsvpName" placeholder="Your name">
           <input class="field" id="rsvpPhone" placeholder="Mobile number">
@@ -495,6 +492,10 @@
         <label class="label">City / State</label><input class="field" id="aCity">
         <label class="label">Full Address</label><textarea class="field" id="aAddress"></textarea>
         <label class="label">Google Maps Link (optional)</label><input class="field" id="aMaps">
+        <label class="label">Contact Person 1 Name</label><input class="field" id="aC1Name" placeholder="e.g. Shri Rohit Sharma">
+        <label class="label">Contact Person 1 Phone</label><input class="field" id="aC1Phone" placeholder="+91 98XXXXXXXX">
+        <label class="label">Contact Person 2 Name</label><input class="field" id="aC2Name" placeholder="e.g. Shri Karan Sharma">
+        <label class="label">Contact Person 2 Phone</label><input class="field" id="aC2Phone" placeholder="+91 98XXXXXXXX">
         <button class="btn" onclick="saveAdminData()">Save Details</button>
       </div>
       <div class="admin-pane" id="pane-theme">
@@ -525,17 +526,48 @@
 </div>
 
 <script>
-  // ⚠️ Yahan apna live Render URL paste karo:
+  // Auto-inject vintage botanical flowers on all card corners
+  const floralSVG = `
+    <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 95 C45 78, 78 88, 92 112 C62 115, 34 110, 18 95Z" fill="#6f7b52" opacity=".75"/>
+      <path d="M85 18 C75 48, 88 78, 114 88 C114 58, 104 32, 85 18Z" fill="#7c875d" opacity=".72"/>
+      <path d="M45 120 C72 114, 102 128, 116 148 C88 148, 60 138, 45 120Z" fill="#b28d4f" opacity=".62"/>
+      <path d="M115 35 C120 62, 138 82, 160 84 C150 58, 134 40, 115 35Z" fill="#c5a15d" opacity=".58"/>
+      <g transform="translate(46,46)">
+        <ellipse cx="0" cy="-22" rx="18" ry="26" fill="#c7687b" stroke="#6b2d3b" stroke-width="1.2"/>
+        <ellipse cx="22" cy="-6" rx="18" ry="25" transform="rotate(65 22 -6)" fill="#d67d8e" stroke="#6b2d3b" stroke-width="1.2"/>
+        <ellipse cx="14" cy="20" rx="18" ry="25" transform="rotate(135 14 20)" fill="#bf5e72" stroke="#6b2d3b" stroke-width="1.2"/>
+        <ellipse cx="-16" cy="18" rx="18" ry="25" transform="rotate(-135 -16 18)" fill="#d47a8b" stroke="#6b2d3b" stroke-width="1.2"/>
+        <ellipse cx="-22" cy="-8" rx="17" ry="24" transform="rotate(-65 -22 -8)" fill="#c96a7d" stroke="#6b2d3b" stroke-width="1.2"/>
+        <circle cx="0" cy="0" r="14" fill="#e69aa8"/>
+        <circle cx="0" cy="0" r="7" fill="#d9a54c"/>
+      </g>
+      <g transform="translate(110,36) scale(0.65)">
+        <ellipse cx="0" cy="-18" rx="14" ry="20" fill="#d88292" stroke="#6b2d3b" stroke-width="1.2"/>
+        <ellipse cx="18" cy="4" rx="14" ry="20" transform="rotate(80 18 4)" fill="#c96b7c" stroke="#6b2d3b" stroke-width="1.2"/>
+        <ellipse cx="-16" cy="8" rx="14" ry="20" transform="rotate(-80 -16 8)" fill="#e094a2" stroke="#6b2d3b" stroke-width="1.2"/>
+        <circle cx="0" cy="0" r="8" fill="#d9a54c"/>
+      </g>
+    </svg>`;
+
+  document.querySelectorAll('.card-sheet').forEach(card => {
+    const tl = document.createElement('div'); tl.className = 'floral-tl'; tl.innerHTML = floralSVG;
+    const br = document.createElement('div'); br.className = 'floral-br'; br.innerHTML = floralSVG;
+    card.prepend(tl); card.append(br);
+  });
+
   const API_BASE = 'https://wedding-invitation-api-67iu.onrender.com';
 
   let data = null;
   let adminToken = localStorage.getItem('wedding_admin_token') || '';
 
-  // Snap-Page Reveal Observer
+  // Smooth Scroll Reveal Observer
   const pageRoot = document.getElementById('pageScroller');
   const screenObs = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
-  }, { root: pageRoot, threshold: 0.35 });
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('in-view');
+    });
+  }, { root: pageRoot, threshold: 0.15 });
   document.querySelectorAll('.screen').forEach(s => screenObs.observe(s));
 
   // Shloka Word-by-Word
@@ -605,6 +637,12 @@
     document.getElementById('blessingNames').textContent = data.bless;
     document.getElementById('familyText').innerHTML = esc(data.family).replaceAll('\n', '<br>');
     document.getElementById('mapsBtn').href = data.maps || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${data.venue} ${data.address} ${data.city}`));
+
+    // RSVP 2 Contact Persons
+    document.getElementById('rsvpContacts').innerHTML = (data.contacts || [])
+      .filter(c => c.name || c.phone)
+      .map(c => `<div>${esc(c.name)}: <a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></div>`)
+      .join('');
 
     const poetic = [
       'An afternoon of henna, music and laughter',
@@ -788,6 +826,11 @@
     document.getElementById('aVenue').value = data.venue||''; document.getElementById('aCity').value = data.city||'';
     document.getElementById('aAddress').value = data.address||''; document.getElementById('aMaps').value = data.maps||'';
     document.getElementById('aBless').value = data.bless||''; document.getElementById('aFamily').value = data.family||'';
+    const c = data.contacts || [{}, {}];
+    document.getElementById('aC1Name').value = c[0]?.name || '';
+    document.getElementById('aC1Phone').value = c[0]?.phone || '';
+    document.getElementById('aC2Name').value = c[1]?.name || '';
+    document.getElementById('aC2Phone').value = c[1]?.phone || '';
     document.getElementById('tPaper').value = data.theme?.paper||'#fbf5e6'; document.getElementById('tOlive').value = data.theme?.olive||'#4a5338'; document.getElementById('tGold').value = data.theme?.gold||'#b28d4f';
     document.getElementById('functionEditor').innerHTML = (data.events || []).map((e, i) => `
       <div style="background:#fff;padding:12px;border-radius:8px;margin-bottom:10px;border:1px solid var(--line)">
@@ -833,6 +876,10 @@
       venue:document.getElementById('aVenue').value.trim(), city:document.getElementById('aCity').value.trim(),
       address:document.getElementById('aAddress').value.trim(), maps:document.getElementById('aMaps').value.trim(),
       bless:document.getElementById('aBless').value.trim(), family:document.getElementById('aFamily').value,
+      contacts: [
+        { name: document.getElementById('aC1Name').value.trim(), phone: document.getElementById('aC1Phone').value.trim() },
+        { name: document.getElementById('aC2Name').value.trim(), phone: document.getElementById('aC2Phone').value.trim() }
+      ],
       theme:{ paper:document.getElementById('tPaper').value, olive:document.getElementById('tOlive').value, gold:document.getElementById('tGold').value }
     };
     const res = await fetch(`${API_BASE}/api/admin/invite`, { method:'PUT', headers:{'Content-Type':'application/json',Authorization:`Bearer ${adminToken}`}, body:JSON.stringify(payload) });
@@ -861,13 +908,11 @@
     });
     await syncEvents();
   }
-
   async function deleteFunction(i) {
     if (!confirm(`Delete "${data.events[i].name}"?`)) return;
     data.events.splice(i, 1);
     await syncEvents();
   }
-
   async function syncEvents() {
     const res = await fetch(`${API_BASE}/api/admin/invite`, {
       method: 'PUT',
@@ -882,7 +927,6 @@
       showToast('✅ Functions updated!');
     }
   }
-
   async function uploadCouplePhotos() {
     const files = document.getElementById('adminPhotosInput').files; if (!files.length) return showToast('Select photos first');
     const btn = document.getElementById('uploadAdminBtn'); btn.disabled = true; btn.textContent = 'Uploading...';
