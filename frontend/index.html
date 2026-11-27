@@ -560,8 +560,7 @@
         <div class="cd-item"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">Secs</div></div>
       </div>
 
-      <button class="btn soft" onclick="document.getElementById('scrollSection').scrollIntoView({behavior:'smooth'})">Open Scroll ↓</button>
-    </div>
+      <a class="btn soft" id="photoDriveBtn" href="https://drive.google.com" target="_blank" rel="noopener">Photo Drive Link</a>    </div>
   </section>
 
   <!-- 2. SCROLL PAGE BOX (Ribbon Removed) -->
@@ -733,6 +732,7 @@
         <label class="label">City / State</label><input class="field" id="aCity">
         <label class="label">Full Address</label><textarea class="field" id="aAddress"></textarea>
         <label class="label">Google Maps Link (optional)</label><input class="field" id="aMaps">
+        <label class="label">Photo Drive Link</label><input class="field" id="aPhotoDrive" placeholder="https://drive.google.com/...">
         <label class="label">Contact Person 1 Name</label><input class="field" id="aC1Name" placeholder="e.g. Shri Rohit Sharma">
         <label class="label">Contact Person 1 Phone</label><input class="field" id="aC1Phone" placeholder="+91 98XXXXXXXX">
         <label class="label">Contact Person 2 Name</label><input class="field" id="aC2Name" placeholder="e.g. Shri Karan Sharma">
@@ -900,6 +900,7 @@
     document.getElementById('familyCouple').textContent = `${data.groom} & ${data.bride}`;
     document.getElementById('wishFor').textContent = `For ${data.groom} & ${data.bride}`;
     document.getElementById('photoFor').textContent = `For ${data.groom} & ${data.bride}`;
+    document.getElementById('photoDriveBtn').href = data.photoDrive || 'https://drive.google.com';
 
     const d = new Date(data.date + 'T12:00:00');
     const formatted = d.toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric', weekday:'long' });
@@ -1109,6 +1110,7 @@
     document.getElementById('aC2Phone').value = c[1]?.phone || '';
     document.getElementById('tPaper').value = data.theme?.paper||'#fbf5e6'; document.getElementById('tOlive').value = data.theme?.olive||'#4a5338'; document.getElementById('tGold').value = data.theme?.gold||'#b28d4f';
     document.getElementById('tCornerPngUrl').value = data.theme?.cornerPng || '';
+    document.getElementById('aPhotoDrive').value = data.photoDrive || '';
     document.getElementById('functionEditor').innerHTML = (data.events || []).map((e, i) => `
       <div style="background:#fff;padding:12px;border-radius:8px;margin-bottom:10px;border:1px solid var(--line)">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
@@ -1152,6 +1154,7 @@
       date:document.getElementById('aDate').value, line:document.getElementById('aLine').value.trim(),
       venue:document.getElementById('aVenue').value.trim(), city:document.getElementById('aCity').value.trim(),
       address:document.getElementById('aAddress').value.trim(), maps:document.getElementById('aMaps').value.trim(),
+      photoDrive: document.getElementById('aPhotoDrive').value.trim(),
       bless:document.getElementById('aBless').value.trim(), family:document.getElementById('aFamily').value,
       contacts: [
         { name: document.getElementById('aC1Name').value.trim(), phone: document.getElementById('aC1Phone').value.trim() },

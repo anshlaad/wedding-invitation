@@ -140,7 +140,7 @@ app.post('/api/admin/login', (req, res) => {
 app.put('/api/admin/invite', verifyAdmin, async (req, res) => {
   try {
     const doc = await getInviteDoc();
-    const fields = ['groom', 'bride', 'date', 'line', 'venue', 'city', 'address', 'maps', 'whats', 'bless', 'family', 'contacts', 'theme', 'events'];
+    const fields = ['groom', 'bride', 'date', 'line', 'venue', 'city', 'address', 'maps','photoDrive', 'whats', 'bless', 'family', 'contacts', 'theme', 'events'];
     fields.forEach((f) => {
       if (req.body[f] !== undefined) doc[f] = req.body[f];
     });

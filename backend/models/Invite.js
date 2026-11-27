@@ -9,6 +9,7 @@ const InviteSchema = new mongoose.Schema({
   city: { type: String, default: 'Barwaha, Madhya Pradesh' },
   address: { type: String, default: 'Shri Hari Marriage Garden, Sirlaay Road' },
   maps: { type: String, default: '' },
+  photoDrive: { type: String, default: '' },
   whats: { type: String, default: '' },
   bless: { type: String, default: 'Our beloved grandparents' },
   family: {
