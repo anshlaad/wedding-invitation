@@ -8,12 +8,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root{
-      --bg:#dfd5bc; --paper:#fbf5e6; --paper2:#f4ead5; --olive:#4a5338; --gold:#b28d4f;
+      --bg:#dfd5bc; --paper:#fbf5e6; --paper2:#f4ead5; --olive:#4a5338; --olive-deep:#39442b; --gold:#b28d4f;
       --ink:#3d4232; --muted:#787462; --line:#ded3ba; --white:#fffdf8;
     }
     *{box-sizing:border-box}
-    html,body{
-      margin:0; padding:0; height:100%; overflow:hidden;
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; padding:0; min-height:100%;
       background:#d4c8ac; color:var(--ink);
       font-family:'Cormorant Garamond',serif;
       -webkit-font-smoothing:antialiased;
@@ -21,59 +22,100 @@
     button,input,textarea,select{font:inherit}
     button{cursor:pointer}
 
-    /* Smooth Free Scroll (No Sudden Snap) */
-    .page{
-      max-width:440px; margin:auto; height:100svh;
-      overflow-y:auto; -webkit-overflow-scrolling:touch;
-      scroll-behavior:smooth; background:var(--bg);
-      box-shadow:0 0 60px rgba(55,44,22,0.22);
-      scrollbar-width:none; position:relative;
+    /* Starting "TAP TO OPEN" Envelope Cover (Matches Attached Photo) */
+    .open-gate{
+      position:fixed; inset:0; z-index:45;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(166,184,132,0.22), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(212,175,98,0.18), transparent 50%),
+        linear-gradient(160deg, #4b573b 0%, #38432b 55%, #2b3420 100%);
+      display:flex; align-items:center; justify-content:center;
+      max-width:440px; margin:auto; left:0; right:0;
+      overflow:hidden; cursor:pointer;
+      transition:opacity .85s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1), visibility .85s;
     }
-    .page::-webkit-scrollbar{display:none}
-
-    .screen{
-      min-height:96svh; width:100%;
-      padding:22px 14px;
-      display:flex; flex-direction:column; justify-content:center; align-items:center;
-      position:relative;
+    .open-gate.unlocked{
+      opacity:0; transform:scale(1.06); visibility:hidden; pointer-events:none;
     }
-
-    /* Floating 9:16 Printed Cream Card with Slow Smooth Reveal */
-    .card-sheet{
-      width:100%; min-height:calc(100svh - 56px);
-      background-color:var(--paper);
-      background-image:radial-gradient(rgba(178,141,79,0.06) 1px, transparent 0);
-      background-size:18px 18px;
-      border-radius:16px;
-      box-shadow:0 14px 36px rgba(66,54,28,0.14);
-      padding:36px 22px;
-      display:flex; flex-direction:column; justify-content:center; align-items:center;
-      text-align:center; position:relative; overflow:hidden;
-      opacity:0; transform:translateY(45px) scale(0.97);
-      transition:opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change:opacity, transform;
+    .gate-botanicals{
+      position:absolute; inset:0; pointer-events:none; opacity:.55;
     }
-    .screen.in-view .card-sheet{
-      opacity:1; transform:translateY(0) scale(1);
+    /* Golden Ribbon / Seam running down the cover */
+    .gate-ribbon-v{
+      position:absolute; top:0; bottom:0; left:50%; width:18px; transform:translateX(-50%);
+      background:linear-gradient(90deg,#8d6828 0%,#e5c67b 35%,#fff0be 50%,#b68d3e 78%,#73521c 100%);
+      box-shadow:0 0 18px rgba(0,0,0,0.35), inset 0 0 2px rgba(255,255,255,0.6);
+      z-index:2;
     }
-
-    .stage-sheet{
-      width:100%; min-height:calc(100svh - 56px);
-      display:flex; flex-direction:column; justify-content:center; align-items:center;
+    .gate-ribbon-v:before{
+      content:''; position:absolute; top:0; bottom:0; left:4px; right:4px;
+      border-left:1px dotted rgba(92,64,18,0.65); border-right:1px dotted rgba(92,64,18,0.65);
+    }
+    /* Ornate Cream "TAP TO OPEN" Medallion */
+    .gate-seal{
+      position:relative; z-index:3;
+      width:190px; padding:22px 18px;
+      background:linear-gradient(180deg,#fffdf7 0%,#f6ecd4 100%);
+      border:2px solid #d4b064;
+      border-radius:42px 14px 42px 14px;
+      box-shadow:0 16px 36px rgba(0,0,0,0.38), 0 0 0 5px rgba(212,176,100,0.22);
       text-align:center;
-      opacity:0; transform:translateY(45px) scale(0.97);
-      transition:opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+      animation:sealPulse 2.6s ease-in-out infinite;
+    }
+    @keyframes sealPulse{
+      0%,100%{transform:scale(1)}
+      50%{transform:scale(1.035)}
+    }
+    .gate-seal-title{
+      font-family:'Cinzel Decorative',serif; font-size:15px; font-weight:700;
+      letter-spacing:2.2px; color:var(--olive); line-height:1.45;
+      margin:6px 0 4px;
+    }
+    .gate-seal-sub{
+      font:10px 'DM Sans',sans-serif; letter-spacing:2.4px; text-transform:uppercase;
+      color:var(--gold);
+    }
+
+    /* Continuous Unbroken Single Cream Sheet */
+    .page{
+      max-width:440px; margin:auto; min-height:100vh;
+      background-color:var(--paper);
+      background-image:radial-gradient(rgba(178,141,79,0.065) 1px, transparent 0);
+      background-size:18px 18px;
+      box-shadow:0 0 60px rgba(55,44,22,0.2);
+      position:relative; overflow-x:hidden;
+    }
+
+    /* Seamless Flowing Sections (No Box Breaks) */
+    .screen{
+      min-height:92svh; width:100%;
+      padding:46px 22px;
+      display:flex; flex-direction:column; justify-content:center; align-items:center;
+      position:relative; text-align:center;
+    }
+    .screen:not(:last-child):after{
+      content:'✦'; position:absolute; bottom:8px; left:50%; transform:translateX(-50%);
+      color:rgba(178,141,79,0.45); font-size:12px; letter-spacing:6px;
+    }
+
+    /* Smooth Fade-Up Reveal on Scroll */
+    .reveal{
+      width:100%; display:flex; flex-direction:column; align-items:center;
+      opacity:0; transform:translateY(32px);
+      transition:opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
       will-change:opacity, transform;
     }
-    .screen.in-view .stage-sheet{opacity:1; transform:translateY(0) scale(1)}
-
-    /* Corner Botanicals (Fixed positioning on all cards) */
-    .floral-tl, .floral-br {
-      position: absolute; pointer-events: none; width: 165px; height: 165px; z-index: 1; opacity: 0.9;
+    .screen.in-view .reveal{
+      opacity:1; transform:translateY(0);
     }
-    .floral-tl { top: -14px; left: -14px; }
-    .floral-br { bottom: -14px; right: -14px; transform: rotate(180deg); }
-    .card-sheet > *:not(.floral-tl):not(.floral-br) { position: relative; z-index: 2; }
+
+    /* Corner Botanicals on Continuous Sheet */
+    .floral-tl, .floral-br {
+      position: absolute; pointer-events: none; width: 165px; height: 165px; z-index: 1; opacity: 0.88;
+    }
+    .floral-tl { top: -10px; left: -10px; }
+    .floral-br { bottom: -10px; right: -10px; transform: rotate(180deg); }
+    .screen > *:not(.floral-tl):not(.floral-br) { position: relative; z-index: 2; }
 
     .contact-list { margin: 10px 0 14px; font-size: 17px; line-height: 1.7; }
     .contact-list a { color: var(--olive); text-decoration: none; font-weight: 600; }
@@ -106,7 +148,7 @@
       display:inline-flex; align-items:center; justify-content:center; gap:8px;
       margin:10px 4px; text-decoration:none; transition:all .25s ease;
     }
-    .btn.soft{background:#f3ebd7; color:var(--olive); border:1px solid var(--olive)}
+    .btn.soft{background:var(--white); color:var(--olive); border:1px solid var(--gold)}
     .btn.outline{background:var(--white); color:var(--olive); border-color:var(--gold)}
     .btn:disabled{opacity:.5}
 
@@ -147,7 +189,7 @@
     /* Celebrations Swipe Carousel */
     .cards{
       display:flex; gap:14px; overflow-x:auto; scroll-snap-type:x mandatory;
-      width:100%; padding:10px 30px 14px; scrollbar-width:none;
+      width:100%; padding:10px 24px 14px; scrollbar-width:none;
     }
     .cards::-webkit-scrollbar{display:none}
     .event-col{
@@ -158,10 +200,10 @@
     }
     .event-col.active-card{transform:scale(1); opacity:1}
     .event-card{
-      width:100%; background:var(--paper); border-radius:14px;
+      width:100%; background:var(--white); border:1px solid var(--line); border-radius:14px;
       padding:30px 20px; min-height:360px;
       display:flex; flex-direction:column; justify-content:center; align-items:center;
-      box-shadow:0 14px 34px rgba(66,54,28,0.14);
+      box-shadow:0 12px 28px rgba(66,54,28,0.1);
       position:relative; overflow:hidden; cursor:pointer;
     }
     .event-card.has-img{padding:0}
@@ -171,21 +213,20 @@
     .event-poetic{font-style:italic; font-size:17px; color:var(--ink); max-width:230px; margin:0 0 14px}
     .event-title{font-family:'Cinzel Decorative',serif; font-size:28px; color:var(--olive); margin:4px 0 12px}
 
-    /* Below-Card Caption + Colour Theme Pill */
     .event-caption-name{font-family:'Cinzel Decorative',serif; font-size:19px; color:var(--olive); margin:14px 0 2px}
     .event-caption-time{font-size:16px; color:var(--ink); margin:0 0 12px}
     .theme-pill{
       display:inline-flex; align-items:center; gap:12px;
-      background:var(--paper); border:1px solid var(--line); border-radius:999px;
+      background:var(--white); border:1px solid var(--line); border-radius:999px;
       padding:8px 18px 8px 12px;
-      box-shadow:0 6px 16px rgba(66,54,28,0.1);
+      box-shadow:0 6px 16px rgba(66,54,28,0.08);
       cursor:pointer; transition:transform .2s ease; text-align:left;
     }
     .theme-pill:active{transform:scale(0.95)}
     .dots{display:inline-flex}
     .dot{
       width:24px; height:24px; border-radius:50%;
-      border:2px solid var(--paper); margin-left:-6px; display:inline-block;
+      border:2px solid var(--white); margin-left:-6px; display:inline-block;
     }
     .dot:first-child{margin-left:0}
     .theme-pill-text{display:flex; flex-direction:column; line-height:1.15}
@@ -195,13 +236,13 @@
     /* Pre-Wedding Shoot + Arrows & Dots */
     .gallery{
       display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory;
-      width:100%; padding:10px 24px; scrollbar-width:none;
+      width:100%; padding:10px 18px; scrollbar-width:none;
     }
     .gallery::-webkit-scrollbar{display:none}
     .photo{
-      flex:0 0 82%; height:370px; scroll-snap-align:center;
-      background:var(--paper2); border-radius:12px;
-      box-shadow:0 12px 28px rgba(66,54,28,0.14);
+      flex:0 0 82%; height:360px; scroll-snap-align:center;
+      background:var(--paper2); border:1px solid var(--line); border-radius:12px;
+      box-shadow:0 10px 24px rgba(66,54,28,0.1);
       display:flex; align-items:center; justify-content:center;
       color:var(--muted); font:12px 'DM Sans',sans-serif;
       position:relative; overflow:hidden;
@@ -224,7 +265,7 @@
     .carousel-nav{display:flex; align-items:center; justify-content:center; gap:14px; margin-top:14px}
     .nav-circle{
       width:34px; height:34px; border-radius:50%; border:1px solid var(--olive);
-      background:var(--paper); color:var(--olive); font-size:16px;
+      background:var(--white); color:var(--olive); font-size:16px;
       display:flex; align-items:center; justify-content:center;
     }
     .nav-dots{display:flex; gap:6px}
@@ -310,23 +351,43 @@
   </style>
 </head>
 <body>
+
+<!-- Starting "TAP TO OPEN" Botanical Envelope Gate -->
+<div class="open-gate" id="openGate" onclick="openInviteGate()">
+  <svg class="gate-botanicals" viewBox="0 0 400 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M-20 80 C70 60, 140 120, 160 210 C95 205, 35 165, -20 80Z" fill="#9fb07d"/>
+    <path d="M90 -10 C75 65, 110 130, 175 150 C175 80, 145 20, 90 -10Z" fill="#b6c496"/>
+    <path d="M420 260 C320 250, 250 310, 230 400 C300 395, 365 350, 420 260Z" fill="#9fb07d"/>
+    <path d="M-10 560 C85 540, 150 600, 175 695 C100 685, 35 640, -10 560Z" fill="#b6c496"/>
+    <path d="M410 640 C310 615, 235 675, 210 770 C285 765, 355 725, 410 640Z" fill="#9fb07d"/>
+    <path d="M120 790 C130 700, 185 640, 275 620 C265 700, 215 760, 120 790Z" fill="#c7b278" opacity=".65"/>
+  </svg>
+  <div class="gate-ribbon-v"></div>
+  <div class="gate-seal">
+    <div class="gate-seal-sub">✦ WEDDING INVITE ✦</div>
+    <div class="gate-seal-title">TAP TO<br>OPEN</div>
+    <div class="gate-seal-sub" style="margin-top:4px">❀</div>
+  </div>
+</div>
+
+<!-- Unbroken Single Cream Sheet -->
 <main class="page" id="pageScroller">
 
   <!-- 1. Shri Ganesh -->
   <section class="screen in-view" id="ganesh">
-    <div class="card-sheet">
+    <div class="reveal">
       <div class="ganesh-om">ॐ</div>
       <div class="eyebrow">॥ श्री गणेशाय नमः ॥</div>
       <div class="shloka" id="shloka"></div>
       <div class="ornament">✦ ❀ ✦</div>
       <p class="italic small">With the blessings of the Almighty</p>
-      <button class="btn soft" onclick="document.getElementById('scrollSection').scrollIntoView({behavior:'smooth'})">Scroll Down ↓</button>
+      <button class="btn soft" onclick="document.getElementById('scrollSection').scrollIntoView({behavior:'smooth'})">Continue ↓</button>
     </div>
   </section>
 
   <!-- 2. Interactive Paper Scroll -->
   <section class="screen" id="scrollSection">
-    <div class="card-sheet">
+    <div class="reveal">
       <div class="scroll-stage" onclick="unroll()">
         <div class="scroll-rod"></div>
         <div class="scroll-paper" id="scroll">
@@ -347,7 +408,7 @@
 
   <!-- 3. Blessings & Families -->
   <section class="screen">
-    <div class="card-sheet">
+    <div class="reveal">
       <div class="eyebrow">With the blessings of</div>
       <div class="ornament">❧ ❀ ❧</div>
       <h2 id="blessingNames">Our beloved grandparents</h2>
@@ -358,8 +419,8 @@
   </section>
 
   <!-- 4. The Celebrations -->
-  <section class="screen" id="celebrations" style="padding:18px 0">
-    <div class="stage-sheet">
+  <section class="screen" id="celebrations" style="padding:42px 0">
+    <div class="reveal">
       <div class="eyebrow">Save the dates</div>
       <h2 style="margin-bottom:2px">The Celebrations</h2>
       <div class="cards" id="eventCards"></div>
@@ -367,8 +428,8 @@
   </section>
 
   <!-- 5. Pre-Wedding Shoot -->
-  <section class="screen" style="padding:18px 0">
-    <div class="stage-sheet">
+  <section class="screen" style="padding:42px 0">
+    <div class="reveal">
       <h2>Pre-Wedding Shoot</h2>
       <p class="italic small" style="margin-bottom:10px">Swipe through their favourite frames</p>
       <div class="gallery" id="gallery"></div>
@@ -382,7 +443,7 @@
 
   <!-- 6. Send Your Wishes -->
   <section class="screen" id="wishes">
-    <div class="card-sheet">
+    <div class="reveal">
       <div class="eyebrow" id="wishFor">For the couple</div>
       <h2>Send Your Wishes</h2>
       <div class="form-wrap">
@@ -398,7 +459,7 @@
 
   <!-- 7. Share Your Photos -->
   <section class="screen" id="guestPhotos">
-    <div class="card-sheet">
+    <div class="reveal">
       <div class="eyebrow" id="photoFor">For the couple</div>
       <h2>Share Your Photos</h2>
       <p class="italic small">Clicked a lovely moment of the couple?<br>Add it to their wedding album</p>
@@ -415,14 +476,14 @@
 
   <!-- 8. Venue + RSVP + Copyright Footer -->
   <section class="screen">
-    <div class="card-sheet">
+    <div class="reveal">
       <div class="eyebrow">Join us at</div>
       <h2 id="venueName">Wedding Venue</h2>
       <p id="venueCity" style="margin:2px 0"></p>
       <p id="venueAddress" class="italic small" style="margin-bottom:8px"></p>
       <a class="btn" id="mapsBtn" target="_blank" rel="noopener">Open in Google Maps</a>
 
-      <div style="width:100%;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
+      <div style="width:100%;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)">
         <h2 style="margin-bottom:4px">RSVP</h2>
         <p class="italic small">Your gracious presence will make our celebration truly special</p>
         <div class="contact-list" id="rsvpContacts"></div>
@@ -526,7 +587,7 @@
 </div>
 
 <script>
-  // Auto-inject vintage botanical flowers on all card corners
+  // Auto-inject vintage botanical flowers on top-left & bottom-right of continuous page
   const floralSVG = `
     <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M18 95 C45 78, 78 88, 92 112 C62 115, 34 110, 18 95Z" fill="#6f7b52" opacity=".75"/>
@@ -550,24 +611,28 @@
       </g>
     </svg>`;
 
-  document.querySelectorAll('.card-sheet').forEach(card => {
-    const tl = document.createElement('div'); tl.className = 'floral-tl'; tl.innerHTML = floralSVG;
-    const br = document.createElement('div'); br.className = 'floral-br'; br.innerHTML = floralSVG;
-    card.prepend(tl); card.append(br);
-  });
+  const pageEl = document.getElementById('pageScroller');
+  const tlCorner = document.createElement('div'); tlCorner.className = 'floral-tl'; tlCorner.innerHTML = floralSVG;
+  const brCorner = document.createElement('div'); brCorner.className = 'floral-br'; brCorner.innerHTML = floralSVG;
+  pageEl.prepend(tlCorner); pageEl.append(brCorner);
 
   const API_BASE = 'https://wedding-invitation-api-67iu.onrender.com';
 
   let data = null;
   let adminToken = localStorage.getItem('wedding_admin_token') || '';
 
+  // Tap-to-Open Cover Gate
+  function openInviteGate() {
+    document.getElementById('openGate').classList.add('unlocked');
+    petals(7);
+  }
+
   // Smooth Scroll Reveal Observer
-  const pageRoot = document.getElementById('pageScroller');
   const screenObs = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) e.target.classList.add('in-view');
     });
-  }, { root: pageRoot, threshold: 0.15 });
+  }, { threshold: 0.14 });
   document.querySelectorAll('.screen').forEach(s => screenObs.observe(s));
 
   // Shloka Word-by-Word
@@ -638,7 +703,6 @@
     document.getElementById('familyText').innerHTML = esc(data.family).replaceAll('\n', '<br>');
     document.getElementById('mapsBtn').href = data.maps || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${data.venue} ${data.address} ${data.city}`));
 
-    // RSVP 2 Contact Persons
     document.getElementById('rsvpContacts').innerHTML = (data.contacts || [])
       .filter(c => c.name || c.phone)
       .map(c => `<div>${esc(c.name)}: <a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></div>`)
