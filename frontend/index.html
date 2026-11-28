@@ -96,52 +96,55 @@
       filter:brightness(1.18);
     }
 
-    /* Subtle Golden Pulse Ring over the Wax Seal + Clean Pill Below */
-    .seal-pulse{
+    /* Splash Screen Monogram Stamp Logo (No Tap Button) */
+    .stamp-logo{
       position:absolute; top:48%; left:50%; transform:translate(-50%,-50%);
-      width:136px; height:136px; border-radius:50%;
-      border:1.5px solid rgba(255,234,178,0.65);
-      box-shadow:0 0 24px rgba(212,175,96,0.45);
-      z-index:4; pointer-events:none;
-      animation:sealHalo 2.6s ease-in-out infinite;
-      transition:opacity .5s ease, transform .6s ease;
+      z-index:4; width:132px; height:132px; border-radius:50%;
+      background:radial-gradient(circle at 35% 30%, #f3d792 0%, #c69845 55%, #8a6220 100%);
+      border:2.5px solid rgba(255,244,210,0.75);
+      box-shadow:
+        0 14px 34px rgba(0,0,0,0.42),
+        inset 0 0 0 6px rgba(102,69,16,0.35),
+        inset 0 4px 12px rgba(255,250,225,0.55);
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      pointer-events:none;
+      animation:stampPulse 2.8s ease-in-out infinite;
+      transition:opacity .55s ease, transform .65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    @keyframes sealHalo{
-      0%,100%{transform:translate(-50%,-50%) scale(0.96); opacity:.55}
-      50%{transform:translate(-50%,-50%) scale(1.08); opacity:1}
+    .stamp-letters{
+      font-family:'Cinzel Decorative',serif; font-size:38px; font-weight:700;
+      color:#fff9e6; letter-spacing:-2px; line-height:1;
+      text-shadow:0 2px 6px rgba(68,44,8,0.65);
     }
-    .open-gate.unlocked .seal-pulse{
-      opacity:0; transform:translate(-50%,-50%) scale(1.4);
+    .stamp-sub{
+      font:8px 'DM Sans',sans-serif; letter-spacing:2.4px; text-transform:uppercase;
+      color:#fff2cc; margin-top:4px; opacity:.9;
     }
-
-    .gate-cta{
-      position:absolute; bottom:14%; left:50%; transform:translateX(-50%);
-      z-index:4; text-align:center; pointer-events:none;
-      padding:12px 24px; border-radius:999px;
-      background:rgba(251,245,230,0.92);
-      border:1.5px solid #c9a259;
-      box-shadow:0 12px 28px rgba(0,0,0,0.28);
-      backdrop-filter:blur(4px);
-      animation:ctaFloat 2.8s ease-in-out infinite;
-      transition:opacity .5s ease, transform .6s ease;
-      white-space:nowrap;
+    @keyframes stampPulse{
+      0%,100%{transform:translate(-50%,-50%) scale(1)}
+      50%{transform:translate(-50%,-50%) scale(1.05)}
     }
-    @keyframes ctaFloat{
-      0%,100%{transform:translateX(-50%) translateY(0)}
-      50%{transform:translateX(-50%) translateY(-5px)}
-    }
-    .open-gate.unlocked .gate-cta{
-      opacity:0; transform:translateX(-50%) translateY(14px) scale(0.88);
-    }
-    .gate-cta-title{
-      font-family:'Cinzel Decorative',serif; font-size:14px; font-weight:700;
-      letter-spacing:2px; color:var(--olive);
-    }
-    .gate-cta-sub{
-      font:10px 'DM Sans',sans-serif; letter-spacing:2px; text-transform:uppercase;
-      color:var(--gold); margin-top:2px;
+    .open-gate.unlocked .stamp-logo{
+      opacity:0; transform:translate(-50%,-50%) scale(1.35) rotate(-10deg);
     }
 
+    /* First Page Monogram Crest */
+    .hero-monogram{
+      width:84px; height:84px; border-radius:50%;
+      border:1.5px solid var(--gold);
+      background:linear-gradient(180deg,#fffdf8,#f5ebd4);
+      box-shadow:0 8px 22px rgba(178,141,79,0.18), inset 0 0 0 4px rgba(178,141,79,0.12);
+      display:flex; align-items:center; justify-content:center;
+      font-family:'Cinzel Decorative',serif; font-size:30px; font-weight:700;
+      color:var(--olive); letter-spacing:-2px; margin-bottom:14px;
+    }
+
+    /* Second Page Venue Box */
+    .venue-strip{
+      margin:16px 0 10px; padding:14px 18px; width:100%; max-width:310px;
+      background:var(--white); border:1px solid var(--line); border-radius:12px;
+      box-shadow:0 6px 18px rgba(66,54,28,0.06);
+    }
     /* ================= SEPARATE PAGE BOXES + SLOW BLUR-TO-FOCUS REVEAL ================= */
     .page{
       max-width:440px; margin:auto; min-height:100vh;
@@ -431,43 +434,59 @@
     }
     .social-btn.wa { background: #25D366; }
     .social-btn.ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    /* Hide Scrollbar on Phone & PC (All Browsers) */
+html, body {
+  scrollbar-width: none;      
+  -ms-overflow-style: none;   
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;              
+  height: 0;
+}
   </style>
 </head>
 <body class="gate-locked">
 
 <!-- Custom Image 3D Swinging Door Gate (door.jpg) + Golden Light -->
+<!-- Custom Image 3D Swinging Door Gate (door.jpg) + Monogram Stamp -->
 <div class="open-gate" id="openGate" onclick="openDoorGate()">
   <div class="inner-light"></div>
   <div class="light-beams"></div>
 
-  <!-- Left & Right 3D Splitted Doors from ./door.jpg -->
   <div class="gate-door left"></div>
   <div class="gate-door right"></div>
 
-  <!-- Subtle Glow Over the Embossed Wax Seal -->
-  <div class="seal-pulse"></div>
-
-  <!-- Clean Floating Tap Prompt -->
-  <div class="gate-cta">
-    <div class="gate-cta-title">YOU'RE INVITED</div>
-    <div class="gate-cta-sub">Tap to Open</div>
+  <!-- Groom & Bride Initials Stamp Logo -->
+  <div class="stamp-logo">
+    <div class="stamp-letters" id="gateMonogram">VR</div>
+    <div class="stamp-sub">✦ INVITE ✦</div>
   </div>
 </div>
 
 <!-- Separate Page Boxes Container -->
 <main class="page" id="pageScroller">
 
-  <!-- 1. FIRST PAGE BOX: Big Couple Names + Date + Venue + Countdown -->
+  <!-- 1. FIRST PAGE BOX: Logo + Couple Names + Invitation Line + Date -->
   <section class="screen in-view" id="heroScreen">
     <div class="page-box">
-      <div class="eyebrow">Together with their families</div>
+      <div class="hero-monogram" id="heroMonogram">VR</div>
+      <div class="eyebrow">Wedding Invitation</div>
       <h1 id="heroCoupleNames">Vipul<br><span style="font-size:16px;font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:3.5px;color:var(--gold)">AND</span><br>Ragini</h1>
       <div class="ornament">✦ ❀ ✦</div>
-      <p class="italic" id="heroSubtitle">Request the honour of your presence at their wedding</p>
-
+      <p class="italic" id="heroSubtitle" style="max-width:290px">Request the honour of your presence at their wedding</p>
       <button class="date-pill" id="weddingDateBtn" onclick="addCalendar()">📅 29th Jan 2027</button>
       <div class="italic" style="font-size:14px;color:var(--muted)">Tap the date to add it to your calendar</div>
-      <p id="heroVenue" style="margin-top:8px;font-size:19px;font-weight:700;color:var(--olive)"></p>
+    </div>
+  </section>
+
+  <!-- 2. SECOND PAGE BOX: Countdown + Address Line + Photo Drive Link -->
+  <section class="screen" id="countdownScreen">
+    <div class="page-box">
+      <div class="eyebrow">Counting down to forever</div>
+      <h2>Save the Date</h2>
+      <p class="italic small" style="max-width:270px;margin-bottom:6px">Every moment brings us closer to celebrating with you</p>
 
       <div class="countdown-box" id="countdownBox">
         <div class="cd-item"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">Days</div></div>
@@ -476,7 +495,15 @@
         <div class="cd-item"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">Secs</div></div>
       </div>
 
-      <a class="btn soft" id="photoDriveBtn" href="https://drive.google.com" target="_blank" rel="noopener">Photo Drive Link</a>
+      <div class="ornament">✦ ❀ ✦</div>
+
+      <div class="venue-strip">
+        <div class="eyebrow" style="margin-bottom:4px">📍 Venue</div>
+        <p id="heroVenue" style="margin:0;font-size:19px;font-weight:700;color:var(--olive)"></p>
+      </div>
+
+      <p class="italic small" style="margin-top:8px">Relive & download all our wedding moments</p>
+      <a class="btn soft" id="photoDriveBtn" href="https://drive.google.com" target="_blank" rel="noopener">📷 Photo Drive Link</a>
     </div>
   </section>
 
@@ -816,6 +843,9 @@
     startCountdown(data.date);
 
     document.title = `${data.groom} & ${data.bride} | Wedding Invitation`;
+    const initials = `${(data.groom || 'V')[0]}${(data.bride || 'R')[0]}`.toUpperCase();
+    document.getElementById('gateMonogram').textContent = initials;
+    document.getElementById('heroMonogram').textContent = initials;
     document.getElementById('heroCoupleNames').innerHTML = `${esc(data.groom)}<br><span style="font-size:16px;font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:3.5px;color:var(--gold)">AND</span><br>${esc(data.bride)}`;
     if (data.line) document.getElementById('heroSubtitle').textContent = data.line;
 
