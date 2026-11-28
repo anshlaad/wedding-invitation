@@ -23,6 +23,19 @@
     button,input,textarea,select{font:inherit}
     button{cursor:pointer}
 
+    /* Hide Scrollbar on Phone & PC (All Browsers) */
+    html, body {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
     /* ================= CUSTOM IMAGE 3D DOOR GATE + SLOW CINEMATIC REVEAL ================= */
     .open-gate{
       position:fixed; inset:0; z-index:45;
@@ -96,7 +109,7 @@
       filter:brightness(1.18);
     }
 
-    /* Splash Screen Monogram Stamp Logo (No Tap Button) */
+    /* Splash Screen Stamp Logo (Custom logo.png) */
     .stamp-logo{
       position:absolute; top:48%; left:50%; transform:translate(-50%,-50%);
       z-index:4; width:132px; height:132px; border-radius:50%;
@@ -106,19 +119,17 @@
         0 14px 34px rgba(0,0,0,0.42),
         inset 0 0 0 6px rgba(102,69,16,0.35),
         inset 0 4px 12px rgba(255,250,225,0.55);
-      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      display:flex; align-items:center; justify-content:center;
       pointer-events:none;
       animation:stampPulse 2.8s ease-in-out infinite;
       transition:opacity .55s ease, transform .65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .stamp-letters{
-      font-family:'Cinzel Decorative',serif; font-size:38px; font-weight:700;
-      color:#fff9e6; letter-spacing:-2px; line-height:1;
-      text-shadow:0 2px 6px rgba(68,44,8,0.65);
-    }
-    .stamp-sub{
-      font:8px 'DM Sans',sans-serif; letter-spacing:2.4px; text-transform:uppercase;
-      color:#fff2cc; margin-top:4px; opacity:.9;
+    .stamp-logo img {
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      border-radius:50%;
+      padding:6px;
     }
     @keyframes stampPulse{
       0%,100%{transform:translate(-50%,-50%) scale(1)}
@@ -128,15 +139,12 @@
       opacity:0; transform:translate(-50%,-50%) scale(1.35) rotate(-10deg);
     }
 
-    /* First Page Monogram Crest */
-    .hero-monogram{
-      width:84px; height:84px; border-radius:50%;
-      border:1.5px solid var(--gold);
-      background:linear-gradient(180deg,#fffdf8,#f5ebd4);
-      box-shadow:0 8px 22px rgba(178,141,79,0.18), inset 0 0 0 4px rgba(178,141,79,0.12);
-      display:flex; align-items:center; justify-content:center;
-      font-family:'Cinzel Decorative',serif; font-size:30px; font-weight:700;
-      color:var(--olive); letter-spacing:-2px; margin-bottom:14px;
+    /* First Page Custom Logo */
+    .hero-logo-img {
+      width:115px;
+      height:115px;
+      object-fit:contain;
+      margin-bottom:12px;
     }
 
     /* Second Page Venue Box */
@@ -145,6 +153,7 @@
       background:var(--white); border:1px solid var(--line); border-radius:12px;
       box-shadow:0 6px 18px rgba(66,54,28,0.06);
     }
+
     /* ================= SEPARATE PAGE BOXES + SLOW BLUR-TO-FOCUS REVEAL ================= */
     .page{
       max-width:440px; margin:auto; min-height:100vh;
@@ -184,7 +193,7 @@
       opacity:1; transform:translateY(0) scale(1);
     }
 
-    /* User-Uploaded Corner PNG Slots Inside Each Page Box */
+    /* Corner PNG Slots Inside Each Page Box */
     .corner-png{
       position:absolute; pointer-events:none; width:200px; height:200px; object-fit:contain;
       z-index:1; display:none;
@@ -216,7 +225,7 @@
     .small{font-size:15px; font-weight:500; color:var(--muted)}
     .ornament{color:var(--gold); letter-spacing:10px; margin:14px 0; font-size:14px}
 
-    /* Live Countdown Timer on Hero */
+    /* Live Countdown Timer */
     .countdown-box{
       display:flex; justify-content:center; gap:10px; margin:18px 0 10px; flex-wrap:wrap;
     }
@@ -434,23 +443,11 @@
     }
     .social-btn.wa { background: #25D366; }
     .social-btn.ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
-    /* Hide Scrollbar on Phone & PC (All Browsers) */
-html, body {
-  scrollbar-width: none;      
-  -ms-overflow-style: none;   
-}
-html::-webkit-scrollbar,
-body::-webkit-scrollbar,
-*::-webkit-scrollbar {
-  display: none;              
-  height: 0;
-}
   </style>
 </head>
 <body class="gate-locked">
 
-<!-- Custom Image 3D Swinging Door Gate (door.jpg) + Golden Light -->
-<!-- Custom Image 3D Swinging Door Gate (door.jpg) + Monogram Stamp -->
+<!-- Custom Image 3D Swinging Door Gate (door.jpg) + Custom Logo Stamp -->
 <div class="open-gate" id="openGate" onclick="openDoorGate()">
   <div class="inner-light"></div>
   <div class="light-beams"></div>
@@ -458,10 +455,9 @@ body::-webkit-scrollbar,
   <div class="gate-door left"></div>
   <div class="gate-door right"></div>
 
-  <!-- Groom & Bride Initials Stamp Logo -->
+  <!-- Custom Wedding Logo Stamp -->
   <div class="stamp-logo">
-    <div class="stamp-letters" id="gateMonogram">VR</div>
-    <div class="stamp-sub">✦ INVITE ✦</div>
+    <img src="./logo.png" alt="Wedding Logo">
   </div>
 </div>
 
@@ -471,9 +467,9 @@ body::-webkit-scrollbar,
   <!-- 1. FIRST PAGE BOX: Logo + Couple Names + Invitation Line + Date -->
   <section class="screen in-view" id="heroScreen">
     <div class="page-box">
-      <div class="hero-monogram" id="heroMonogram">VR</div>
+      <img src="./logo.png" alt="Wedding Logo" class="hero-logo-img">
       <div class="eyebrow">Wedding Invitation</div>
-      <h1 id="heroCoupleNames">Vipul<br><span style="font-size:16px;font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:3.5px;color:var(--gold)">AND</span><br>Ragini</h1>
+      <h1 id="heroCoupleNames">Vipul<br><span style="font-size:16px;font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:3.5px;color:var(--gold)">WEDS</span><br>Ragini</h1>
       <div class="ornament">✦ ❀ ✦</div>
       <p class="italic" id="heroSubtitle" style="max-width:290px">Request the honour of your presence at their wedding</p>
       <button class="date-pill" id="weddingDateBtn" onclick="addCalendar()">📅 29th Jan 2027</button>
@@ -481,7 +477,7 @@ body::-webkit-scrollbar,
     </div>
   </section>
 
-  <!-- 2. SECOND PAGE BOX: Countdown + Address Line + Photo Drive Link -->
+  <!-- 2. SECOND PAGE BOX: Countdown + Venue + Photo Drive Link -->
   <section class="screen" id="countdownScreen">
     <div class="page-box">
       <div class="eyebrow">Counting down to forever</div>
@@ -507,7 +503,7 @@ body::-webkit-scrollbar,
     </div>
   </section>
 
-  <!-- 2. BLESSINGS & FAMILIES PAGE BOX -->
+  <!-- 3. BLESSINGS & FAMILIES PAGE BOX -->
   <section class="screen">
     <div class="page-box">
       <div class="eyebrow">With the blessings of</div>
@@ -519,7 +515,7 @@ body::-webkit-scrollbar,
     </div>
   </section>
 
-  <!-- 3. THE CELEBRATIONS PAGE BOX -->
+  <!-- 4. THE CELEBRATIONS PAGE BOX -->
   <section class="screen" id="celebrations">
     <div class="page-box" style="padding:36px 8px">
       <div class="eyebrow">Save the dates</div>
@@ -528,7 +524,7 @@ body::-webkit-scrollbar,
     </div>
   </section>
 
-  <!-- 4. PRE-WEDDING SHOOT PAGE BOX -->
+  <!-- 5. PRE-WEDDING SHOOT PAGE BOX -->
   <section class="screen">
     <div class="page-box" style="padding:36px 8px">
       <h2>Pre-Wedding Shoot</h2>
@@ -542,7 +538,7 @@ body::-webkit-scrollbar,
     </div>
   </section>
 
-  <!-- 5. SEND YOUR WISHES PAGE BOX -->
+  <!-- 6. SEND YOUR WISHES PAGE BOX -->
   <section class="screen" id="wishes">
     <div class="page-box">
       <div class="eyebrow" id="wishFor">For the couple</div>
@@ -558,7 +554,7 @@ body::-webkit-scrollbar,
     </div>
   </section>
 
-  <!-- 6. SHARE YOUR PHOTOS PAGE BOX -->
+  <!-- 7. SHARE YOUR PHOTOS PAGE BOX -->
   <section class="screen" id="guestPhotos">
     <div class="page-box">
       <div class="eyebrow" id="photoFor">For the couple</div>
@@ -575,7 +571,7 @@ body::-webkit-scrollbar,
     </div>
   </section>
 
-  <!-- 7. VENUE + RSVP + COPYRIGHT PAGE BOX -->
+  <!-- 8. VENUE + RSVP + COPYRIGHT PAGE BOX -->
   <section class="screen">
     <div class="page-box">
       <div class="eyebrow">Join us at</div>
@@ -843,10 +839,7 @@ body::-webkit-scrollbar,
     startCountdown(data.date);
 
     document.title = `${data.groom} & ${data.bride} | Wedding Invitation`;
-    const initials = `${(data.groom || 'V')[0]}${(data.bride || 'R')[0]}`.toUpperCase();
-    document.getElementById('gateMonogram').textContent = initials;
-    document.getElementById('heroMonogram').textContent = initials;
-    document.getElementById('heroCoupleNames').innerHTML = `${esc(data.groom)}<br><span style="font-size:16px;font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:3.5px;color:var(--gold)">AND</span><br>${esc(data.bride)}`;
+    document.getElementById('heroCoupleNames').innerHTML = `${esc(data.groom)}<br><span style="font-size:16px;font-family:'DM Sans',sans-serif;font-weight:700;letter-spacing:3.5px;color:var(--gold)">WEDS</span><br>${esc(data.bride)}`;
     if (data.line) document.getElementById('heroSubtitle').textContent = data.line;
 
     document.getElementById('familyCouple').textContent = `${data.groom} & ${data.bride}`;
