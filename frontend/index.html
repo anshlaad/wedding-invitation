@@ -685,7 +685,6 @@
 
 </main>
 
-<button class="admin-fab" onclick="openAdmin()">⚙ Admin</button>
 <div class="toast" id="toast"></div>
 
 <!-- Event Detail Modal -->
@@ -771,13 +770,17 @@
 
 <script>
   // Add Corner PNG Slots on Every Separate Page Box (Uses only user-uploaded/set PNG)
-  document.querySelectorAll('.page-box').forEach(box => {
+ document.querySelectorAll('.page-box').forEach(box => {
     const tl = document.createElement('img');
-    tl.className = 'corner-png tl';
+    tl.className = 'corner-png tl has-src';
+    tl.src = './tl.png';
     tl.alt = 'Corner flower';
+
     const br = document.createElement('img');
-    br.className = 'corner-png br';
+    br.className = 'corner-png br has-src';
+    br.src = './br.png';
     br.alt = 'Corner flower';
+
     box.prepend(tl);
     box.append(br);
   });
@@ -791,7 +794,21 @@
   // Hinged Door Gate Open with Inner Light
   function openDoorGate() {
     document.getElementById('openGate').classList.add('unlocked');
+    const audio = document.getElementById('bgMusic');
+    if (audio) audio.play().catch(() => {});
     setTimeout(() => petals(7), 260);
+  }
+
+  function toggleMusic() {
+    const audio = document.getElementById('bgMusic');
+    const btn = document.getElementById('musicBtn');
+    if (audio.paused) {
+      audio.play();
+      btn.textContent = '🔊';
+    } else {
+      audio.pause();
+      btn.textContent = '🔇';
+    }
   }
 
   // Smooth Page-Box Landing Observer
@@ -1229,6 +1246,12 @@
 
   startCountdown('2027-01-29');
   loadInvite();
+  if (new URLSearchParams(window.location.search).get('admin') === 'true' || window.location.hash === '#admin') {
+    document.getElementById('openGate').classList.add('unlocked');
+    openAdmin();
+  }
 </script>
+<audio id="bgMusic" src="./song.mp3" loop preload="auto"></audio>
+<button id="musicBtn" onclick="toggleMusic()" style="position:fixed;left:14px;bottom:14px;z-index:35;background:var(--olive);color:#fff;border:0;border-radius:999px;width:42px;height:42px;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,0.22)">🔊</button>
 </body>
 </html>
