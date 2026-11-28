@@ -109,34 +109,28 @@
       filter:brightness(1.18);
     }
 
-    /* Splash Screen Stamp Logo (Custom logo.png) */
-    .stamp-logo{
-      position:absolute; top:48%; left:50%; transform:translate(-50%,-50%);
-      z-index:4; width:132px; height:132px; border-radius:50%;
-      background:radial-gradient(circle at 35% 30%, #f3d792 0%, #c69845 55%, #8a6220 100%);
-      border:2.5px solid rgba(255,244,210,0.75);
-      box-shadow:
-        0 14px 34px rgba(0,0,0,0.42),
-        inset 0 0 0 6px rgba(102,69,16,0.35),
-        inset 0 4px 12px rgba(255,250,225,0.55);
-      display:flex; align-items:center; justify-content:center;
-      pointer-events:none;
-      animation:stampPulse 2.8s ease-in-out infinite;
-      transition:opacity .55s ease, transform .65s cubic-bezier(0.22, 1, 0.36, 1);
+    /* Clean "Tap to Open" Text at Bottom (Stamp Design 100% Visible) */
+    .tap-text{
+      position:absolute; bottom:11%; left:50%; transform:translateX(-50%);
+      z-index:4; pointer-events:none;
+      font-family:'Cinzel Decorative',serif; font-size:15px; font-weight:700;
+      letter-spacing:3px; text-transform:uppercase;
+      color:#fffdf5;
+      background:rgba(44, 52, 33, 0.55);
+      border:1px solid rgba(243, 215, 146, 0.65);
+      padding:10px 26px; border-radius:999px;
+      backdrop-filter:blur(4px);
+      text-shadow:0 2px 6px rgba(0,0,0,0.45);
+      white-space:nowrap;
+      animation:tapFloat 2.6s ease-in-out infinite;
+      transition:opacity .5s ease, transform .6s ease;
     }
-    .stamp-logo img {
-      width:100%;
-      height:100%;
-      object-fit:contain;
-      border-radius:50%;
-      padding:6px;
+    @keyframes tapFloat{
+      0%,100%{transform:translateX(-50%) translateY(0); opacity:.92}
+      50%{transform:translateX(-50%) translateY(-5px); opacity:1}
     }
-    @keyframes stampPulse{
-      0%,100%{transform:translate(-50%,-50%) scale(1)}
-      50%{transform:translate(-50%,-50%) scale(1.05)}
-    }
-    .open-gate.unlocked .stamp-logo{
-      opacity:0; transform:translate(-50%,-50%) scale(1.35) rotate(-10deg);
+    .open-gate.unlocked .tap-text{
+      opacity:0; transform:translateX(-50%) translateY(14px);
     }
 
     /* First Page Custom Logo */
@@ -454,11 +448,7 @@
 
   <div class="gate-door left"></div>
   <div class="gate-door right"></div>
-
-  <!-- Custom Wedding Logo Stamp -->
-  <div class="stamp-logo">
-    <img src="./logo.png" alt="Wedding Logo">
-  </div>
+  <div class="tap-text">Tap to Open</div>
 </div>
 
 <!-- Separate Page Boxes Container -->
@@ -508,9 +498,13 @@
     <div class="page-box">
       <div class="eyebrow">With the blessings of</div>
       <div class="ornament">❧ ❀ ❧</div>
-      <h2 id="blessingNames">Our beloved grandparents</h2>
-      <p id="familyText" style="font-size:20px;line-height:1.7;margin:14px 0"></p>
-      <h2 id="familyCouple">Vipul & Ragini</h2>
+      <h2 id="blessingNames">Smt. &amp; Shri [Grandparents Name]</h2>
+      <p id="familyText" style="font-size:19px;line-height:1.75;margin:14px 0">
+        <b>Laad Family</b><br>
+        Smt. [Mother's Name] &amp; Shri [Father's Name] Laad<br>
+        cordially invite you to the wedding of their beloved son
+      </p>
+      <h2 id="familyCouple">Vipul &amp; Ragini</h2>
       <div class="ornament">✦</div>
     </div>
   </section>
