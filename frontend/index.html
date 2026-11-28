@@ -133,8 +133,8 @@
       z-index:1; display:none;
     }
     .corner-png.has-src{display:block}
-    .corner-png.tl{top:-4px; left:-4px}
-    .corner-png.br{bottom:-4px; right:-4px; transform:rotate(180deg)}
+    .corner-png.tl{top:0px; left:0px; bottom: auto; right: auto; transform:scaleY(-1);}
+    .corner-png.br{bottom:0px; left:0px; top: auto; right: auto; transform:rotate(180deg)}
     .page-box > *:not(.corner-png){position:relative; z-index:2}
 
     .contact-list { margin: 10px 0 14px; font-size: 17px; line-height: 1.7; }
@@ -773,7 +773,7 @@
  document.querySelectorAll('.page-box').forEach(box => {
     const tl = document.createElement('img');
     tl.className = 'corner-png tl has-src';
-    tl.src = './flower.png';
+    tl.src = './bottom .png';
     tl.alt = 'Corner flower';
 
     const br = document.createElement('img');
